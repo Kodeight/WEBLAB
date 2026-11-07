@@ -1,0 +1,1167 @@
+WEBLAB — MASTER IMPLEMENTATION PROMPT
+
+Creative Lab & Website Development Agency
+
+Immersive WebGL Portfolio Experience
+
+⸻
+
+1. PROJECT OVERVIEW
+
+Build a complete, production-quality agency website for WEBLAB — Creative Lab & Website Development.
+
+This is an independent agency website connected to an existing personal portfolio and project-management system.
+
+The objective is to transform an existing developer portfolio’s project data into a premium creative agency experience.
+
+The website must feel like an established digital creative studio: immersive, experimental, technically sophisticated, minimal and visually memorable.
+
+Primary design reference: MotionSites.ai — Marika Lindfors WebGL Ribbon Hero.
+
+Reference prompt: The supplied MotionSites WebGL ribbon implementation specification.
+
+Reference website: https://motionsites.ai/?prompt=work-ribbon
+
+The reference is NOT merely a source of visual inspiration. Its distinctive 3D image geometry, S-shaped ribbon, perspective deformation, scrolling physics, floor grid, reflections and responsive behavior must be faithfully reproduced.
+
+However, the implementation must be adapted to WEBLAB’s branding, actual project data and existing technology architecture.
+
+Core principles
+
+1. Preserve the original MotionSites ribbon geometry and behavior.
+2. Make the WebGL ribbon the primary homepage HERO.
+3. Fetch actual projects dynamically from the existing portfolio API.
+4. Use desktop/landscape project previews exclusively.
+5. Preserve the existing personal portfolio and dashboard without modifications.
+6. Build a fully responsive, production-ready agency website.
+7. Avoid generic agency templates and conventional rectangular project galleries.
+
+⸻
+
+2. BRAND IDENTITY
+
+Brand: WEBLAB
+
+Descriptor: Creative Lab & Website Development
+
+Brand positioning: An independent creative and engineering studio building digital experiences, websites and software products.
+
+Color palette
+
+Color	Hex	Usage
+Deep Midnight Navy	#0D1321	Main background
+Stark White	#FFFFFF	Main typography
+Slate Gray	#8A95A5	Secondary typography
+Glass Surface Slate	#151C2C	Cards and surfaces
+Subtle Border	rgba(255,255,255,0.10)	Separators
+
+Do not introduce purple or orange accents.
+
+The design should primarily use midnight navy, white and restrained slate tones.
+
+Typography
+
+* Display: Syne or Cabinet Grotesk.
+* Body: Inter or Inter Tight.
+* Technical labels: Space Mono or JetBrains Mono.
+
+Use strong typography, controlled letter spacing and deliberate whitespace.
+
+Logo
+
+Use the existing WEBLAB logo asset.
+
+The logo consists of a large, bold white WL monogram with the small descriptors:
+
+* CREATIVE LAB
+* WEBSITE DEVELOPMENT
+
+Preserve its original proportions and appearance.
+
+Do not redesign the logo or generate a different monogram.
+
+⸻
+
+3. TECHNOLOGY ARCHITECTURE
+
+Use the existing project’s architecture wherever possible.
+
+Frontend
+
+* React
+* Tailwind CSS
+* Framer Motion
+* Three.js 0.160.0
+* Custom GLSL ShaderMaterial
+
+Rendering
+
+Three.js must handle the actual 3D ribbon geometry and perspective deformation.
+
+Use:
+
+* WebGLRenderer
+* PerspectiveCamera
+* PlaneGeometry with subdivided geometry
+* ShaderMaterial
+* CanvasTexture
+* VideoTexture
+* WebGLRenderTarget
+* Custom vertex and fragment shaders
+
+Important architecture rule
+
+Do not turn the entire application into a standalone HTML file.
+
+The original MotionSites prompt requests a single self-contained index.html, but WEBLAB must retain its existing React application architecture.
+
+Implement the rendering engine as reusable React components and dedicated modules.
+
+Suggested structure (adapt to the existing project rather than blindly creating duplicate files):
+
+src/
+├── components/
+│   ├── layout/
+│   │   ├── Navigation
+│   │   ├── Footer
+│   │   └── PageShell
+│   ├── hero/
+│   │   ├── WebGLHero
+│   │   ├── RibbonScene
+│   │   ├── RibbonCard
+│   │   ├── RibbonFloor
+│   │   ├── HeroNavigation
+│   │   └── HeroLoader
+│   ├── sections/
+│   │   ├── Capabilities
+│   │   ├── About
+│   │   └── Contact
+│   └── ui/
+├── hooks/
+│   ├── usePortfolioProjects
+│   └── useWebGL
+├── lib/
+│   ├── portfolio-api
+│   ├── project-assets
+│   └── shaders/
+│       ├── ribbon.vert
+│       ├── ribbon.frag
+│       ├── floor.vert
+│       └── floor.frag
+└── styles/
+
+This is a suggested organization, not a requirement to restructure the existing codebase.
+
+⸻
+
+4. CRITICAL: EXISTING PORTFOLIO DATABASE INTEGRATION
+
+The agency website must retrieve projects from the existing personal portfolio system:
+
+https://abdelhalimkouraba.netlify.app
+
+Data flow
+
+Existing Portfolio Dashboard
+          |
+          v
+     Shared Database
+          |
+          v
+     Existing Portfolio API
+          |
+          v
+       WEBLAB
+          |
+          v
+   WebGL Hero Ribbon
+
+WEBLAB must operate in READ-ONLY mode.
+
+Absolute restrictions
+
+* DO NOT modify the personal portfolio dashboard.
+* DO NOT modify its existing database schema.
+* DO NOT modify existing API endpoints.
+* DO NOT modify authentication or dashboard functionality.
+* DO NOT create duplicate project records.
+* DO NOT hardcode project data.
+* DO NOT require manual project entry in WEBLAB.
+
+Before implementing the integration:
+
+1. Inspect the existing portfolio API.
+2. Identify the actual project endpoint.
+3. Inspect the returned JSON structure.
+4. Identify project categories, names, descriptions, technologies, URLs and image fields.
+5. Identify how desktop and mobile images are represented.
+6. Determine whether the API already exposes a desktop-preview field.
+7. Verify the actual image paths and their relationship with the public folder.
+
+Do not invent endpoints, database fields or response structures.
+
+If the existing API does not expose enough information, identify the missing fields and implement the safest possible read-only solution using the existing architecture.
+
+Dynamic behavior
+
+When a project is added, edited or removed through the existing personal portfolio dashboard, WEBLAB should reflect the changes automatically on its next data fetch.
+
+Implement:
+
+* Initial loading.
+* Error handling.
+* Empty states.
+* API timeout handling.
+* Request cancellation.
+* Sensible caching.
+* Background refresh or revalidation.
+* Fallback behavior when the API is unavailable.
+
+Never let API failure break the entire homepage.
+
+⸻
+
+5. PROJECT IMAGE DISCOVERY AND FILTERING
+
+THIS IS A CRITICAL REQUIREMENT.
+
+The hero ribbon must display real project screenshots from the existing portfolio.
+
+It must use the actual desktop website previews stored in the database and the project’s public assets.
+
+Image sources
+
+Use both:
+
+1. Image paths or URLs returned by the portfolio API.
+2. Existing local assets stored inside the project’s /public directory.
+
+Inspect the current public folder and the database’s image references before implementing the asset resolver.
+
+Do not assume that every project has the same image naming convention.
+
+Strict image selection
+
+ONLY use:
+
+* Desktop website screenshots.
+* Horizontal landscape project previews.
+* Full-width website captures.
+* Landscape presentation images representing the actual project.
+
+NEVER use:
+
+* Mobile website screenshots.
+* Portrait previews.
+* Smartphone mockups.
+* Square thumbnails when a proper horizontal preview exists.
+* Project logos as project previews.
+* Random images unrelated to the project.
+
+Image classification
+
+Use the actual image dimensions and available metadata to distinguish desktop previews from mobile assets.
+
+As a starting point:
+
+* Landscape ratio: preferably 1.25 or higher.
+* Portrait ratio: exclude.
+* Explicitly identified mobile assets: always exclude.
+* Desktop-labelled assets: prioritize.
+
+Do not rely exclusively on aspect ratio if the database already identifies an asset as mobile or desktop.
+
+Asset priority
+
+Use this priority:
+
+1. Explicit desktop preview image from the database.
+2. Explicit landscape desktop image from the project’s public assets.
+3. Another verified horizontal project screenshot.
+4. Exclude the project from the ribbon if no suitable image exists.
+
+Never substitute a mobile screenshot just to fill the ribbon.
+
+Asset handling
+
+* Preserve image quality.
+* Use appropriate cover cropping.
+* Avoid stretching.
+* Maintain the actual image’s aspect ratio wherever possible.
+* Handle missing images gracefully.
+* Avoid broken image placeholders.
+* Lazy-load images outside the visible region.
+* Preload images that are about to enter the hero viewport.
+
+IMPORTANT: Browser-side JavaScript cannot directly enumerate arbitrary files inside /public. Use existing database references, a generated asset manifest or an appropriate build-time asset map where necessary. Do not pretend that fetch('/public') can list directory contents.
+
+⸻
+
+6. HOMEPAGE HERO — WEBGL RIBBON
+
+This is the most important component of the entire website.
+
+Reproduce the actual MotionSites WebGL ribbon experience.
+
+Do not simplify it into flat cards.
+
+Do not approximate it using CSS transforms.
+
+Do not replace it with a normal horizontal carousel.
+
+The image surfaces themselves must physically deform in 3D.
+
+Visual composition
+
+The hero occupies the entire initial viewport.
+
+It contains:
+
+* A dark midnight-navy environment.
+* A continuous ribbon of project screenshots.
+* Multiple cards visible simultaneously.
+* An S-shaped depth curve.
+* A receding perspective grid floor.
+* Subtle reflections.
+* Minimal corner navigation.
+* Smooth cinematic movement.
+
+The ribbon is the central visual focus.
+
+At approximately 1440 × 900, the composition should show several projects simultaneously, with a central project facing the camera and neighboring projects receding into depth.
+
+The ribbon should feel like one continuous spatial composition.
+
+Card geometry
+
+Each project uses:
+
+new THREE.PlaneGeometry(1, 1, 96, 24)
+
+Scale the plane according to the project’s actual desktop preview aspect ratio.
+
+Use sufficient subdivisions for smooth vertex deformation.
+
+Rendering configuration:
+
+{
+  transparent: true,
+  depthTest: false,
+  depthWrite: false,
+  frustumCulled: false
+}
+
+Use custom ShaderMaterial.
+
+Rounded corners
+
+Preserve the reference’s rounded corners through shader-based signed-distance rounded-box masking.
+
+Do not apply simple CSS border-radius to flat overlays as a replacement for actual shader masking.
+
+Desktop corner radius: approximately 20 design units.
+
+Mobile corner radius: approximately 15 design units.
+
+Continuous ribbon layout
+
+Projects should be arranged horizontally in their database order.
+
+Use a continuous looping strip.
+
+Each card should have its own dimensions based on its desktop preview ratio.
+
+Cards must wrap seamlessly as the user navigates.
+
+Use the reference layout:
+
+* Desktop card height: min(0.435 * viewportHeight, 550u).
+* Horizontal spacing: approximately 10u.
+* Vertical centering.
+* Continuous horizontal loop.
+* Initial scroll position calibrated to reproduce the reference composition.
+
+If the API returns more than eight suitable projects, support them dynamically.
+
+If fewer projects are available, use all eligible projects without inventing additional records.
+
+Never duplicate projects just to reach eight cards.
+
+⸻
+
+7. EXACT S-SHAPED GEOMETRY AND GLSL
+
+The supplied MotionSites specification is the authoritative reference for the ribbon’s geometry.
+
+Implement its mathematical behavior, including:
+
+Shape function
+
+q = wx / W * T + SHIFT;
+shape = mix(
+  1.0 - q * q,
+  sin(PI * q),
+  C
+) * exp(-TAIL * q * q);
+
+Shape slope
+
+bowlPrime = -2.0 * q * (1.0 + TAIL * (1.0 - q * q));
+sPrime = PI * cos(PI * q)
+       - 2.0 * TAIL * q * sin(PI * q);
+shapeSlope = mix(bowlPrime, sPrime, C) * exp(-q * q);
+
+Depth deformation
+
+z = -D * shape(q);
+
+Banking
+
+roll = BANK * shapeSlope / PI * C;
+
+Implement the original specification’s:
+
+* Hover dent.
+* World-space transformation.
+* Phone axis swap.
+* Wind rotation.
+* Velocity-driven twisting.
+* Ribbon bending.
+* Diagonal lift.
+* Rear lift.
+* Lean deformation.
+
+Preserve the reference constants and formulas wherever applicable:
+
+BANK    = -0.16
+REAR_Y  = 0.1
+REAR_Z  = 0.2
+VTWIST  = 1.8
+TAIL    = 1.0
+SHIFT   = -0.2
+
+Desktop baseline:
+
+T       = 1.15
+C       = 1
+diag    = 0.03
+leanA   = -0.12 * W
+leanW   = W
+
+The depth must dynamically increase with scrolling velocity.
+
+At rest, the ribbon maintains its S-shaped deformation.
+
+During movement, the curvature deepens, the edges twist and the ribbon gains additional spatial movement.
+
+Do not replace these calculations with arbitrary sine animations.
+
+⸻
+
+8. PROJECT MEDIA AND VIDEO PLAYBACK
+
+Each ribbon card should initially display its desktop preview image.
+
+Where a project has a suitable video preview URL, it can transition into a looping video.
+
+However, do not invent video URLs or assume every project has one.
+
+Video behavior
+
+* Muted.
+* Looping.
+* Plays inline.
+* Cross-origin anonymous where supported.
+* Poster displayed immediately.
+* Video replaces the poster only after its first decoded frame.
+* Pause when outside the visible region.
+* Resume when approaching the viewport.
+* Pause all videos when the browser tab is hidden.
+
+Use VideoTexture for WebGL video sampling.
+
+Cover cropping
+
+Implement cropping in the fragment shader.
+
+Preserve the original reference logic:
+
+mediaAspect = mediaWidth / mediaHeight
+if cardAspect > mediaAspect:
+    scaleY = mediaAspect / cardAspect
+    scaleX = 1
+else:
+    scaleX = cardAspect / mediaAspect
+    scaleY = 1
+offset = (1 - scale) / 2
+
+Use centered cropping without distorting the original image.
+
+If a project has no video, its poster must remain visible.
+
+⸻
+
+9. PERSPECTIVE GRID FLOOR AND REFLECTIONS
+
+Reproduce the floor from the MotionSites reference.
+
+The floor is a receding perspective plane below the ribbon.
+
+Appearance
+
+* Very dark surface integrated with the midnight-navy background.
+* Thin, subtle white grid lines.
+* Stronger perspective toward the horizon.
+* Contact shadow underneath the ribbon.
+* Subtle reflections of the curved project cards.
+
+Implementation
+
+Use a separate PlaneGeometry:
+
+new THREE.PlaneGeometry(1, 1, 48, 24)
+
+Create a custom GLSL ShaderMaterial.
+
+Implement:
+
+* Perspective grid generation.
+* Distance-based fading.
+* Contact shadow.
+* Mirrored camera.
+* Half-resolution render target.
+* Reflected card sampling.
+* Reflection fading.
+* Soft reflection distortion.
+
+Use the original reference formulas and constants for grid spacing, fading and reflection weights.
+
+The floor must not compete with the project imagery.
+
+WEBLAB color adaptation
+
+Do not simply make every element pure black.
+
+Use midnight navy as the main environment while preserving the reference’s restrained contrast and dark appearance.
+
+The grid should remain subtle.
+
+⸻
+
+10. SCROLL PHYSICS AND INTERACTION
+
+The ribbon must be interactive.
+
+There is no ordinary browser scrolling within the full-screen hero.
+
+Support:
+
+Mouse wheel
+
+* Vertical and horizontal wheel input.
+* Smooth momentum.
+* Inertia.
+* Velocity-based deformation.
+* Soft lag clamping.
+* Continuous wrapping.
+
+Keyboard
+
+Support:
+
+* ArrowLeft.
+* ArrowRight.
+* ArrowUp.
+* ArrowDown.
+* PageUp.
+* PageDown.
+* Space.
+
+Follow the original reference’s scroll increments and direction handling.
+
+Touch
+
+On mobile:
+
+* Vertical swipe navigation.
+* Smooth momentum.
+* Touch fling behavior.
+* Continuous vertical looping.
+
+Motion interpolation
+
+Use the reference’s original state model:
+
+target
+current
+pending
+velocity
+
+Apply the original easing and velocity formulas.
+
+Respect the user’s reduced-motion preference.
+
+⸻
+
+11. DESKTOP HOVER INTERACTION
+
+On desktop, project cards must react to the pointer.
+
+Implement CPU-based picking against the deformed card outline.
+
+Use the reference’s five-column edge sampling approach.
+
+On hover:
+
+* The cursor becomes a pointer.
+* The card develops a subtle inward dent.
+* The lighting changes slightly.
+* The surface darkens subtly.
+* The sheen shifts.
+
+Hover animation should be smooth and physically integrated into the shader.
+
+Do not use a basic CSS hover scale effect.
+
+Hover should be disabled on phones and when reduced motion is enabled.
+
+Project interaction
+
+Each project card must be clickable.
+
+Clicking a card should open the corresponding project presentation/detail page using the actual project URL or existing portfolio navigation structure.
+
+If no valid destination exists, do not invent one.
+
+⸻
+
+12. RESPONSIVE MOBILE EXPERIENCE
+
+The desktop and mobile experiences must feel intentionally designed.
+
+Do not simply shrink the desktop ribbon.
+
+Desktop
+
+For viewports wider than 649px:
+
+* Horizontal continuous ribbon.
+* S-shaped deformation.
+* Perspective grid floor.
+* Reflection pass.
+* Pointer hover interaction.
+* Horizontal wheel/keyboard navigation.
+
+Mobile
+
+For viewports at or below 649px:
+
+* Vertical looping stack.
+* Cards centered horizontally.
+* Approximately 20u horizontal margins.
+* Approximately 20u vertical spacing.
+* Rounded corners of approximately 15u.
+* Arrow interaction indicator.
+* Top and bottom gradient veils.
+* Vertical swipe navigation.
+* Bowl-shaped deformation while moving.
+
+Use the reference’s axis-swap approach to reuse the ribbon shader.
+
+Mobile must use the same actual 3D card geometry, not a separate CSS implementation.
+
+Hide the grid floor and reflection pass on mobile.
+
+Mobile image requirements
+
+Continue using desktop/landscape project preview assets.
+
+Do not switch to mobile screenshots just because the device is a phone.
+
+The ribbon itself changes orientation, not the source image selection.
+
+Resize handling
+
+Recalculate:
+
+* Camera aspect ratio.
+* Card geometry.
+* Design units.
+* Ribbon layout.
+* Floor geometry.
+* Render targets.
+* Overlay textures.
+
+Debounce resize calculations.
+
+Handle transitions between desktop and mobile layouts correctly.
+
+⸻
+
+13. HERO NAVIGATION AND BRANDING
+
+Preserve the reference’s minimal four-corner navigation concept, adapted to WEBLAB.
+
+Top-left
+
+WEBLAB logo.
+
+Use the original logo asset.
+
+Top-right
+
+ABOUT / STUDIO
+
+Link to the agency introduction section or page.
+
+Bottom-left
+
+FEATURED / ALL PROJECTS
+
+Provide a functional navigation control.
+
+Bottom-right
+
+LET’S TALK
+
+Link to the contact section.
+
+Visual treatment
+
+* Small uppercase typography.
+* White or muted slate text.
+* No unnecessary buttons or large containers.
+* No background panels.
+* Subtle opacity transitions.
+* Fixed positioning.
+* Generous spacing from the screen edges.
+
+The navigation fades in after the hero’s initial loading state.
+
+Ensure all navigation items are keyboard accessible.
+
+⸻
+
+14. LOADING EXPERIENCE
+
+Recreate the reference’s minimal three-dash loader.
+
+Loader
+
+* Centered on the viewport.
+* Three short horizontal white bars.
+* Subtle staggered opacity animation.
+* Minimal and unobtrusive.
+
+Loading sequence
+
+1. Initialize the renderer and camera.
+2. Calculate the ribbon layout.
+3. Load the brand font.
+4. Fetch project data.
+5. Identify eligible desktop preview images.
+6. Preload the first visible project images.
+7. Create poster textures.
+8. Initialize available videos.
+9. Fade in the ribbon.
+10. Reveal the corner navigation.
+
+Do not wait for every video to download before showing the hero.
+
+Display posters immediately.
+
+Use progressive loading.
+
+Set a failsafe so the homepage remains usable even if some assets fail.
+
+⸻
+
+15. FULL HOMEPAGE STRUCTURE
+
+The WebGL ribbon is the HERO and the visual centerpiece.
+
+The rest of the homepage must extend the same design language.
+
+Do not introduce a generic template below the hero.
+
+SECTION 1 — IMMERSIVE HERO
+
+Full-screen WebGL ribbon.
+
+Contains:
+
+* Dynamic project previews.
+* Actual curved 3D geometry.
+* Perspective grid floor.
+* Minimal corner navigation.
+* Smooth interactions.
+
+No separate conventional hero banner above it.
+
+The original hold-to-initiate terminal interaction from the earlier WEBLAB concept is superseded by this immersive ribbon entrance. Do not place a second entrance interaction in front of the ribbon.
+
+SECTION 2 — CAPABILITIES
+
+Headline:
+
+WE ENGINEER DIGITAL ASSETS.
+
+Position the agency around three business outcomes:
+
+* SPEED
+* CONVERSION
+* SCALE
+
+Use a sticky left column and an interactive right-side accordion.
+
+Suggested capability categories:
+
+1. Website Development
+2. Creative Development & UI/UX
+3. E-commerce Solutions
+4. Custom Software Development
+5. Digital Experiences & Web Technologies
+
+Each accordion reveals:
+
+* Short description.
+* What we deliver.
+* Technologies used.
+* Business value.
+
+Use Framer Motion layout animations.
+
+Avoid generic service-card grids.
+
+SECTION 3 — STUDIO / ABOUT
+
+Introduce WEBLAB as a creative engineering studio.
+
+Use strong editorial typography and restrained visual elements.
+
+Headline direction:
+
+DIGITAL IDEAS.
+ENGINEERED TO PERFORM.
+
+Explain the combination of creative thinking, technical engineering and business-focused development.
+
+Do not fabricate company statistics, clients, awards or testimonials.
+
+SECTION 4 — CONTACT / LEAD CAPTURE
+
+Large typography:
+
+START A NEW EXPERIMENT.
+
+Supporting copy:
+
+Have an idea, a project or a challenge worth solving? Let’s build something meaningful.
+
+CTA:
+
+INITIATE PROJECT
+
+Include:
+
+* Functional email/contact destination.
+* Appropriate social links if they exist in the current configuration.
+* Animated bottom marquee.
+
+Marquee:
+
+WEBSITE DEVELOPMENT // CREATIVE LAB // DIGITAL EXPERIENCES //
+
+Use magnetic CTA movement on desktop only.
+
+Keep mobile interactions touch-friendly.
+
+SECTION 5 — FOOTER
+
+Minimal footer containing:
+
+* WEBLAB identity.
+* Navigation.
+* Contact information.
+* Social links.
+* Copyright year.
+
+Do not invent contact information.
+
+⸻
+
+16. FRAMER MOTION
+
+Use Framer Motion for interface animations outside the WebGL renderer.
+
+Implement:
+
+* Navigation transitions.
+* Section entrances.
+* Accordion interactions.
+* CTA magnetic movement.
+* Marquee animation.
+* Smooth page transitions where appropriate.
+
+Do not use Framer Motion to simulate the 3D ribbon.
+
+The ribbon deformation belongs entirely to Three.js and GLSL.
+
+Avoid excessive animation.
+
+Performance and visual quality take priority over animation quantity.
+
+⸻
+
+17. PERFORMANCE AND OPTIMIZATION
+
+The experience is graphics-intensive, so performance must be treated as a core requirement.
+
+Implement:
+
+* Device pixel ratio capped at 2.
+* Efficient shader updates.
+* Proper GPU resource disposal.
+* Texture cleanup.
+* Video playback management.
+* Lazy loading.
+* Progressive image loading.
+* Resize debouncing.
+* Visibility-based rendering optimization.
+* Visibility-based video playback.
+* Reduced-motion fallback.
+* WebGL context-loss handling.
+
+Avoid unnecessary React re-renders during animation.
+
+Use requestAnimationFrame for the rendering loop.
+
+Do not create a new geometry, material or texture every frame.
+
+Do not allow videos outside the active viewing region to continue playing.
+
+If WebGL is unavailable, display an accessible fallback using the same desktop project images.
+
+The website must remain usable on mid-range computers and modern mobile devices.
+
+⸻
+
+18. ACCESSIBILITY
+
+Implement:
+
+* Semantic HTML.
+* Accessible navigation.
+* Keyboard interaction.
+* Screen-reader project list.
+* Meaningful image alt text.
+* Reduced-motion support.
+* Visible keyboard focus states.
+* Sufficient text contrast.
+* Appropriate button and link labels.
+
+The WebGL canvas must not be the only way to access project information.
+
+Provide a screen-reader-accessible representation of the projects.
+
+⸻
+
+19. IMPORTANT DESIGN RESTRICTIONS
+
+These restrictions are mandatory.
+
+DO NOT:
+
+* Replace the WebGL ribbon with a conventional carousel.
+* Use flat cards with CSS perspective as a substitute.
+* Use random stock images.
+* Use the sample Marika Lindfors projects as WEBLAB projects.
+* Use portrait or mobile previews in the hero.
+* Hardcode the portfolio project dataset.
+* Modify the existing portfolio dashboard.
+* Change the shared database.
+* Invent API endpoints.
+* Invent project URLs.
+* Introduce purple or orange brand colors.
+* Make the hero visually overcrowded.
+* Add unnecessary UI elements.
+* Add a conventional hero banner above the ribbon.
+* Make the mobile layout a scaled-down desktop version.
+* Sacrifice performance for visual effects.
+
+The supplied MotionSites prompt is the reference for the actual ribbon geometry, physics, shader behavior, loading and responsive design.
+
+Preserve its distinctive appearance and behavior rather than implementing a loose interpretation.
+
+⸻
+
+20. IMPLEMENTATION WORKFLOW
+
+Before writing code, inspect the entire existing project.
+
+Phase 1 — Audit
+
+Identify:
+
+* Existing frontend framework and build system.
+* Existing routes and layout.
+* Existing portfolio API.
+* Actual project JSON structure.
+* Existing public assets.
+* Desktop/mobile image naming conventions.
+* Existing logo and branding assets.
+* Existing navigation and contact configuration.
+
+Do not modify anything during the audit.
+
+Phase 2 — Data integration
+
+Implement the read-only portfolio API integration.
+
+Verify:
+
+* Projects are fetched correctly.
+* Project order is preserved.
+* Desktop preview images are correctly resolved.
+* Mobile assets are excluded.
+* Missing assets do not break rendering.
+
+Phase 3 — WebGL engine
+
+Implement the complete ribbon renderer.
+
+Verify:
+
+* Card geometry.
+* S-shaped deformation.
+* Shader lighting.
+* Rounded corners.
+* Scrolling physics.
+* Grid floor.
+* Reflection pass.
+* Hover picking.
+* Video playback.
+
+Phase 4 — Hero integration
+
+Integrate the ribbon into the React homepage.
+
+Add:
+
+* WEBLAB branding.
+* Corner navigation.
+* Loading experience.
+* Desktop interactions.
+* Mobile vertical layout.
+
+Phase 5 — Remaining homepage
+
+Build:
+
+* Capabilities.
+* About / Studio.
+* Contact.
+* Footer.
+
+Maintain visual consistency throughout.
+
+Phase 6 — Testing and optimization
+
+Test at:
+
+Viewport	Required behavior
+1920 × 1080	Full desktop experience
+1440 × 900	Reference composition
+1366 × 768	Responsive desktop
+1024 × 768	Tablet / compact desktop
+768 × 1024	Tablet portrait
+390 × 844	Mobile
+375 × 812	Mobile reference
+
+Test:
+
+* Wheel interaction.
+* Touch interaction.
+* Keyboard navigation.
+* Project clicks.
+* Image loading.
+* Video playback.
+* API failures.
+* Browser resizing.
+* WebGL fallback.
+* Reduced motion.
+
+⸻
+
+21. FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when all of the following are satisfied.
+
+VISUAL
+
+* [ ]	WEBLAB identity is correctly implemented.
+* [ ]	Midnight navy is the primary background.
+* [ ]	Hero reproduces the MotionSites S-shaped ribbon.
+* [ ]	Images physically deform in 3D.
+* [ ]	Perspective floor and reflections are implemented.
+* [ ]	Rounded corners remain correct during deformation.
+* [ ]	Corner navigation matches the minimalist reference.
+
+DATA
+
+* [ ]	Real projects are fetched from the existing API.
+* [ ]	Actual desktop preview images are used.
+* [ ]	Public-folder assets are resolved correctly.
+* [ ]	Mobile and portrait previews are excluded.
+* [ ]	Projects update when portfolio data changes.
+* [ ]	No fabricated project data exists.
+
+INTERACTION
+
+* [ ]	Continuous ribbon scrolling works.
+* [ ]	Momentum and deformation work.
+* [ ]	Desktop hover interaction works.
+* [ ]	Project navigation works.
+* [ ]	Mobile vertical ribbon works.
+* [ ]	Reduced-motion behavior works.
+
+HOMEPAGE
+
+* [ ]	Capabilities section is implemented.
+* [ ]	Studio/About section is implemented.
+* [ ]	Contact section is implemented.
+* [ ]	Footer is implemented.
+* [ ]	Entire website is responsive.
+
+INTEGRITY
+
+* [ ]	Existing portfolio dashboard remains untouched.
+* [ ]	Shared database remains untouched.
+* [ ]	Existing API remains untouched.
+* [ ]	No unrelated existing functionality is broken.
+
+⸻
+
+22. FINAL INSTRUCTION
+
+Treat this as a serious creative engineering project, not a quick landing-page generation task.
+
+Prioritize the fidelity of the WebGL ribbon above all other visual features.
+
+The first viewport must immediately communicate that WEBLAB is a sophisticated creative development studio.
+
+The experience should feel cinematic, spatial, technical and premium.
+
+The ribbon must be the centerpiece, with real project imagery dynamically retrieved from the existing portfolio system.
+
+Do not settle for an approximation of the reference.
+
+Inspect first. Plan the architecture. Implement carefully. Test thoroughly.
+
+Final goal:
+
+A complete WEBLAB agency website featuring the exact visual language of the MotionSites curved WebGL ribbon, powered by real portfolio data and built around WEBLAB’s own brand identity.
+
+A creative lab where design meets engineering.
+
+WEBLAB — CREATIVE LAB & WEBSITE DEVELOPMENT.

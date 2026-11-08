@@ -4,6 +4,7 @@ export interface Project {
   title: string;
   slug?: string;
   category: string;
+  mainCategory?: 'Site Vitrine' | 'E-Commerce' | 'Web Application & SaaS';
   tech: string[];
   link: string;
   desktopImage: string;

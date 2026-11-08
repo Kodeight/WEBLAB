@@ -26,42 +26,18 @@ void main() {
   // 1. Cover crop media UV
   vec2 mediaUv = u_crop.xy + vUv * u_crop.zw;
   
-  // Sample both media and placeholder for smooth transition
+  // Sample media texture, placeholder, and text overlay
   vec4 mediaColor = texture2D(u_mediaTex, mediaUv);
   vec4 placeholderColor = texture2D(u_placeholderTex, vUv);
   vec4 overlayColor = texture2D(u_overlayTex, vUv);
 
-  // Cross-fade between placeholder and real media
-  vec3 baseRgb = mix(placeholderColor.rgb, mediaColor.rgb, u_loaded);
+  // Blend from solid midnight placeholder to project image at 100% original brightness and colors
+  vec3 baseMedia = mix(placeholderColor.rgb, mediaColor.rgb, u_loaded);
 
-  // Composite overlay over media (overlay is 100% transparent except for bottom gradient & caption)
-  // The overlay contains the project title and button at the bottom
-  vec3 rgb = mix(baseRgb, overlayColor.rgb, overlayColor.a);
+  // Combine title text and pill icon overlay
+  vec3 rgb = mix(baseMedia, overlayColor.rgb, overlayColor.a);
 
-  // 2. Depth darkening with site blue background color
-  if (u_shade > 0.01) {
-    float depth = clamp((u_sheetD - vZVal) / (2.0 * max(u_sheetD, 0.001)), 0.0, 1.0);
-    rgb = mix(rgb, vec3(0.051, 0.075, 0.129), u_shade * 0.35 * pow(depth, u_shadeS));
-  }
-
-  // 3. Lighting & Sheen
-  vec3 N = normalize(vNormal);
-  vec3 L = normalize(vec3(-0.4, 0.5, 1.0));
-  float NdotL = clamp(dot(N, L) * 0.5 + 0.5, 0.0, 1.0);
-  rgb *= (1.0 - 0.12 * (1.0 - NdotL));
-
-  // Specular sheen
-  vec3 V = normalize(vec3(0.0, 0.0, 41.18) - vWorldPos);
-  vec3 H = normalize(L + V);
-  float spec = pow(max(dot(N, H), 0.0), 48.0) * 0.35;
-  rgb += vec3(spec);
-
-  // Hover subtle sheen highlight
-  if (u_hover > 0.01) {
-    rgb *= (1.0 + 0.08 * u_hover);
-  }
-
-  // 4. Signed-distance rounded corners in card aspect space
+  // 2. Signed-distance rounded corners in card aspect space
   float aspect = u_res.x / max(u_res.y, 0.001);
   vec2 p = (vUv - 0.5) * vec2(aspect, 1.0);
   vec2 b = vec2(aspect * 0.5, 0.5);

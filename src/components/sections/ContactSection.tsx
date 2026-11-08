@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight, CheckCircle2, Send, Mail, MapPin } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Send, MapPin } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { AnimatedText } from '../ui/AnimatedText';
 
@@ -82,19 +82,6 @@ export const ContactSection: React.FC = () => {
                 {t.contact.directTitle}
               </span>
 
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-[#0D1321] border border-white/10 rounded-lg text-white shrink-0">
-                  <Mail className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <div className="font-mono-tech text-xs text-[#8A95A5] mb-1">
-                    {t.contact.emailLabel}
-                  </div>
-                  <div className="font-display font-medium text-white text-sm sm:text-base">
-                    {t.contact.emailValue}
-                  </div>
-                </div>
-              </div>
               <div className="flex items-start gap-4">
                 <div className="p-3 bg-[#0D1321] border border-white/10 rounded-lg text-white shrink-0">
                   <MapPin className="w-5 h-5 text-white" />

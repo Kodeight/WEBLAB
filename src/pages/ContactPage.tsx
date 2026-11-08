@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Mail, MapPin, Send, CheckCircle2, HelpCircle, Plus, Minus } from 'lucide-react';
+import { MapPin, Send, CheckCircle2, HelpCircle, Plus, Minus } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { AnimatedText } from '../components/ui/AnimatedText';
 import { Footer } from '../components/layout/Footer';
@@ -71,20 +71,6 @@ export const ContactPage: React.FC = () => {
               <span className="font-mono-tech text-xs tracking-widest text-[#8A95A5] uppercase block">
                 DIRECT INQUIRY & LOCATION
               </span>
-
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-[#0D1321] border border-white/10 rounded-xl text-white shrink-0">
-                  <Mail className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <div className="font-mono-tech text-xs text-[#8A95A5] mb-1">
-                    OFFICIAL AGENCY EMAIL
-                  </div>
-                  <div className="font-display font-medium text-white text-sm sm:text-base">
-                    contact@weblab.agency
-                  </div>
-                </div>
-              </div>
 
               <div className="flex items-start gap-4">
                 <div className="p-3 bg-[#0D1321] border border-white/10 rounded-xl text-white shrink-0">

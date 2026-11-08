@@ -72,8 +72,6 @@ export interface Translations {
     heading: string;
     subheading: string;
     directTitle: string;
-    emailLabel: string;
-    emailValue: string;
     locationLabel: string;
     locationValue: string;
     form: {
@@ -112,6 +110,12 @@ export interface Translations {
     allProjectsCount: string;
     allCategory: string;
     close: string;
+  };
+  categories: {
+    all: string;
+    siteVitrine: string;
+    eCommerce: string;
+    webAppSaas: string;
   };
 }
 
@@ -273,9 +277,7 @@ export const translations: Record<Language, Translations> = {
       heading: 'START A NEW EXPERIMENT.',
       subheading:
         "Have an idea, a project or a challenge worth solving? Let's build something meaningful together.",
-      directTitle: 'DIRECT INQUIRY',
-      emailLabel: 'PRIMARY EMAIL',
-      emailValue: 'contact@weblab.agency',
+      directTitle: 'STUDIO LOCATION',
       locationLabel: 'LOCATION & TIMEZONE',
       locationValue: 'Available Worldwide // Remote',
       form: {
@@ -328,6 +330,12 @@ export const translations: Record<Language, Translations> = {
       allProjectsCount: 'ALL PROJECTS',
       allCategory: 'ALL',
       close: 'Close drawer',
+    },
+    categories: {
+      all: 'ALL PROJECTS',
+      siteVitrine: 'SITE VITRINE',
+      eCommerce: 'E-COMMERCE',
+      webAppSaas: 'WEB APPLICATION & SAAS',
     },
   },
   fr: {
@@ -487,9 +495,7 @@ export const translations: Record<Language, Translations> = {
       heading: 'DÉMARRER UNE NOUVELLE EXPÉRIENCE.',
       subheading:
         'Vous avez une idée, un projet ou un défi à relever ? Bâtissons quelque chose d’exceptionnel ensemble.',
-      directTitle: 'CONTACT DIRECT',
-      emailLabel: 'EMAIL PRINCIPAL',
-      emailValue: 'contact@weblab.agency',
+      directTitle: 'LOCALISATION DU STUDIO',
       locationLabel: 'LOCALISATION & FUSEAU',
       locationValue: 'Disponible dans le monde entier // Distanciel',
       form: {
@@ -542,6 +548,12 @@ export const translations: Record<Language, Translations> = {
       allProjectsCount: 'TOUS LES PROJETS',
       allCategory: 'TOUS',
       close: 'Fermer le panneau',
+    },
+    categories: {
+      all: 'TOUS LES PROJETS',
+      siteVitrine: 'SITE VITRINE',
+      eCommerce: 'E-COMMERCE',
+      webAppSaas: 'APPLICATION WEB & SAAS',
     },
   },
 };

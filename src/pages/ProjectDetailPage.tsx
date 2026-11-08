@@ -119,7 +119,6 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projects }
             alt={`${project.title} Desktop Showcase`}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0D1321] via-transparent to-transparent opacity-40" />
         </div>
 
         {/* Narrative Deep Dive */}

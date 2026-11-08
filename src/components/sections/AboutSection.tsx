@@ -97,27 +97,6 @@ export const AboutSection: React.FC = () => {
               {t.about.card.desc}
             </p>
           </div>
-
-          <div className="shrink-0 flex items-center gap-4">
-            <a
-                href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 bg-[#151C2C] hover:bg-white/10 border border-white/10 text-white rounded-lg text-xs font-mono-tech transition-colors flex items-center gap-2"
-            >
-              <span>GITHUB</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 bg-[#151C2C] hover:bg-white/10 border border-white/10 text-white rounded-lg text-xs font-mono-tech transition-colors flex items-center gap-2"
-            >
-              <span>LINKEDIN</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
         </motion.div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Compass, Code, Sparkles, ShieldCheck, Cpu, Terminal } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -90,13 +91,13 @@ export const AboutPage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-4 flex flex-col gap-4 shrink-0">
-              <a
-                href="mailto:contact@weblab.agency"
+              <Link
+                to="/contact"
                 className="px-6 py-3.5 bg-white text-[#0D1321] hover:bg-slate-200 rounded-xl font-mono-tech text-xs font-bold uppercase tracking-wider text-center transition-colors shadow-lg flex items-center justify-center gap-2"
               >
                 <span>WORK WITH WEBLAB</span>
                 <ArrowUpRight className="w-4 h-4" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

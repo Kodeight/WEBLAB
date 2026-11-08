@@ -44,7 +44,7 @@ export const WebGLHero: React.FC<WebGLHeroProps> = ({
     }
 
     let loadedCount = 0;
-    const totalToTrack = Math.min(projects.length, 6);
+    const totalToTrack = projects.length;
 
     const scene = new RibbonScene({
       container: mountRef.current,
@@ -55,62 +55,45 @@ export const WebGLHero: React.FC<WebGLHeroProps> = ({
       onHoverChange: (proj) => {
         setHoveredProject(proj);
       },
-      onLoadProgress: (loaded) => {
+      onLoadProgress: (loaded, total) => {
         loadedCount = loaded;
-        const pct = Math.min(100, (loadedCount / totalToTrack) * 100);
+        const totalCount = total || totalToTrack;
+        const pct = Math.min(100, Math.round((loadedCount / totalCount) * 100));
         setLoadProgress(pct);
-        if (loadedCount >= totalToTrack || loadedCount >= projects.length) {
-          setTimeout(() => setIsLoading(false), 200);
+        if (loadedCount >= totalCount) {
+          setTimeout(() => setIsLoading(false), 150);
         }
       },
     });
 
     sceneRef.current = scene;
 
-    const timeout = setTimeout(() => {
-      setIsLoading(false);
-    }, 2500);
-
     return () => {
-      clearTimeout(timeout);
       scene.destroy();
       sceneRef.current = null;
     };
   }, [projects]);
 
   useEffect(() => {
-    const heroElement = outerRef.current;
-    if (!heroElement) return;
+    const mountElement = mountRef.current;
+    if (!mountElement) return;
 
-    // DESKTOP HORIZONTAL INFINITE WHEEL / MOBILE BOUNDARY RELEASE
+    // DESKTOP ONLY: HORIZONTAL WHEEL INTERCEPTION EXCLUSIVELY ON WEBGL RIBBON MOUNT CONTAINER
     const handleWheel = (e: WheelEvent) => {
+      // Disable wheel interception on mobile/touch devices completely
+      const isMobile = window.innerWidth <= 649 || ('ontouchstart' in window && navigator.maxTouchPoints > 0 && window.innerWidth <= 768);
+      if (isMobile) return;
+
       if (!sceneRef.current || e.ctrlKey) return;
-      const isMobile = window.innerWidth <= 649;
       const scene = sceneRef.current;
       const rawDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       let delta = rawDelta;
       if (e.deltaMode === 1) delta *= 16;
       else if (e.deltaMode === 2) delta *= window.innerHeight;
 
-      if (!isMobile) {
-        // Desktop infinite loop through projects
-        e.preventDefault();
-        scene.pushScroll(delta * 1.3);
-      } else {
-        // Mobile vertical scroll with boundary release
-        const maxScroll = scene.getMaxScroll();
-        const currentScroll = scene.getTargetScroll();
-        const isScrollingDown = delta > 0;
-        const isScrollingUp = delta < 0;
-
-        const canScrollDown = isScrollingDown && currentScroll < maxScroll - 2;
-        const canScrollUp = isScrollingUp && currentScroll > 2;
-
-        if (canScrollDown || canScrollUp) {
-          e.preventDefault();
-          scene.pushScroll(delta * 1.3);
-        }
-      }
+      // Prevent default vertical page scroll ONLY when hovering directly over the ribbon container
+      e.preventDefault();
+      scene.pushScroll(delta * 1.3);
     };
 
     // MOBILE VERTICAL TOUCH SWIPE WITH BOUNDARY RELEASE
@@ -125,7 +108,8 @@ export const WebGLHero: React.FC<WebGLHeroProps> = ({
     };
 
     const handleTouchMove = (e: TouchEvent) => {
-      if (!sceneRef.current || e.touches.length !== 1) return;
+      const isMobile = window.innerWidth <= 649;
+      if (!isMobile || !sceneRef.current || e.touches.length !== 1) return;
       const scene = sceneRef.current;
       const maxScroll = scene.getMaxScroll();
       const currentScroll = scene.getTargetScroll();
@@ -149,17 +133,16 @@ export const WebGLHero: React.FC<WebGLHeroProps> = ({
         scene.pushScroll(deltaY * 1.5);
         touchStartY = currentY;
       }
-      // Reaching boundary releases touch gesture to allow natural page scroll
     };
 
-    heroElement.addEventListener('wheel', handleWheel, { passive: false });
-    heroElement.addEventListener('touchstart', handleTouchStart, { passive: true });
-    heroElement.addEventListener('touchmove', handleTouchMove, { passive: false });
+    mountElement.addEventListener('wheel', handleWheel, { passive: false });
+    mountElement.addEventListener('touchstart', handleTouchStart, { passive: true });
+    mountElement.addEventListener('touchmove', handleTouchMove, { passive: false });
 
     return () => {
-      heroElement.removeEventListener('wheel', handleWheel);
-      heroElement.removeEventListener('touchstart', handleTouchStart);
-      heroElement.removeEventListener('touchmove', handleTouchMove);
+      mountElement.removeEventListener('wheel', handleWheel);
+      mountElement.removeEventListener('touchstart', handleTouchStart);
+      mountElement.removeEventListener('touchmove', handleTouchMove);
     };
   }, [projects]);
 
@@ -184,17 +167,19 @@ export const WebGLHero: React.FC<WebGLHeroProps> = ({
         className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing z-0"
       />
 
-      {/* Phone Veil: Minimal top & bottom fade on phone only - Disabled as per request */}
-      {/* 
-      <div
-        className="veil absolute inset-0 z-10 pointer-events-none hidden max-[649px]:block"
-        style={{
-          background:
-            'linear-gradient(to bottom, #0D1321 0%, rgba(13, 19, 33, 0.77) 5%, rgba(13, 19, 33, 0.42) 10%, rgba(13, 19, 33, 0.14) 15%, rgba(13, 19, 33, 0.02) 20%, transparent 26%), linear-gradient(to top, #0D1321 0%, rgba(13, 19, 33, 0.77) 5%, rgba(13, 19, 33, 0.42) 10%, rgba(13, 19, 33, 0.14) 15%, rgba(13, 19, 33, 0.02) 20%, transparent 26%)',
-        }}
-        aria-hidden="true"
-      />
-      */}
+      {/* Atmospheric WEBLAB Blue Edge Fade Overlays — Outer Ribbon Viewport Boundary Fades */}
+      {/* Desktop Left Edge Fade */}
+      <div className="hidden md:block absolute top-0 left-0 bottom-0 w-32 sm:w-44 lg:w-60 bg-gradient-to-r from-[#0D1321] via-[#0D1321]/80 to-transparent pointer-events-none z-10" />
+
+      {/* Desktop Right Edge Fade */}
+      <div className="hidden md:block absolute top-0 right-0 bottom-0 w-32 sm:w-44 lg:w-60 bg-gradient-to-l from-[#0D1321] via-[#0D1321]/80 to-transparent pointer-events-none z-10" />
+
+      {/* Mobile Top Edge Fade */}
+      <div className="md:hidden absolute top-0 left-0 right-0 h-28 sm:h-36 bg-gradient-to-b from-[#0D1321] via-[#0D1321]/80 to-transparent pointer-events-none z-10" />
+
+      {/* Mobile Bottom Edge Fade */}
+      <div className="md:hidden absolute bottom-0 left-0 right-0 h-28 sm:h-36 bg-gradient-to-t from-[#0D1321] via-[#0D1321]/80 to-transparent pointer-events-none z-10" />
+
 
       {/* Fallback for WebGL-disabled environments */}
       {!webglSupported && (

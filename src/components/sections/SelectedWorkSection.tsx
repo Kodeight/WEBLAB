@@ -61,7 +61,6 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ projec
                   alt={proj.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D1321] via-transparent to-transparent opacity-60" />
                 <div className="absolute top-4 left-4 px-3 py-1 bg-[#0D1321]/80 backdrop-blur-md border border-white/10 rounded font-mono-tech text-[10px] text-white uppercase tracking-wider">
                   PROJ {proj.number}
                 </div>

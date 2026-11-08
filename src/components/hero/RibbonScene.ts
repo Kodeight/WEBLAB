@@ -157,38 +157,46 @@ export class RibbonScene {
     const insetLeft = isPhone ? 14 * uUnit : 20 * uUnit;
     const insetRight = isPhone ? 14 * uUnit : 20 * uUnit;
     const insetBottom = isPhone ? 12 * uUnit : 14 * uUnit;
-    
-    // Bottom bar subtle gradient overlay (stops right above the title/button area, leaving the rest 100% uncovered)
-    const barHeight = isPhone ? 52 * uUnit : 58 * uUnit;
-    const grad = ctx.createLinearGradient(0, heightPx - barHeight, 0, heightPx);
-    grad.addColorStop(0, 'transparent');
-    grad.addColorStop(0.35, 'rgba(13, 19, 33, 0.45)');
-    grad.addColorStop(1, 'rgba(13, 19, 33, 0.88)'); // matching site navy #0D1321
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, heightPx - barHeight, widthPx, barHeight);
 
-    // Caption title (project name on the left)
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = `600 ${fontSize}px "Inter Tight", "Inter", sans-serif`;
-    ctx.textBaseline = 'middle';
     const textY = heightPx - insetBottom - fontSize * 0.5;
+
+    // Project title on the left with high-legibility dark shadow (no full or bottom gradient overlay)
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 2;
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `700 ${fontSize}px "Inter Tight", "Inter", sans-serif`;
+    ctx.textBaseline = 'middle';
     ctx.fillText(title, insetLeft, textY);
 
+    // Reset shadow for button
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+    ctx.shadowBlur = 6;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 2;
+
     // Pill button icon on the right
-    const pillRadius = (isPhone ? 12 : 13) * uUnit;
+    const pillRadius = (isPhone ? 13 : 14) * uUnit;
     const pillCenterX = widthPx - insetRight - pillRadius;
     const pillCenterY = textY;
 
     ctx.beginPath();
     ctx.arc(pillCenterX, pillCenterY, pillRadius, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+    ctx.fillStyle = 'rgba(13, 19, 33, 0.85)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+    ctx.lineWidth = Math.max(1, 1 * uUnit);
     ctx.stroke();
 
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+
     ctx.strokeStyle = '#FFFFFF';
-    ctx.lineWidth = Math.max(1.5, 1.4 * uUnit);
+    ctx.lineWidth = Math.max(1.5, 1.5 * uUnit);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
@@ -223,29 +231,15 @@ export class RibbonScene {
     return { canvas, texture };
   }
 
-  private createPlaceholderPoster(title: string, category: string): THREE.Texture {
+  private createPlaceholderPoster(): THREE.Texture {
     const canvas = document.createElement('canvas');
     canvas.width = 1280;
     canvas.height = 750;
     const ctx = canvas.getContext('2d')!;
 
-    // Subtle dark gradient background (placeholder only)
-    const grad = ctx.createLinearGradient(0, 0, 1280, 750);
-    grad.addColorStop(0, '#151C2C');
-    grad.addColorStop(1, '#0D1321');
-    ctx.fillStyle = grad;
+    // Clean neutral solid dark tone matching background (NO diagonal gradient, NO light/white sheens)
+    ctx.fillStyle = '#0D1321';
     ctx.fillRect(0, 0, 1280, 750);
-
-    // Subtle centered project info for loading state
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
-    ctx.font = 'bold 42px "Inter Tight", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(title.toUpperCase(), 640, 375);
-
-    ctx.fillStyle = 'rgba(138, 149, 165, 0.08)';
-    ctx.font = '22px "JetBrains Mono", monospace';
-    ctx.fillText(category.toUpperCase(), 640, 425);
 
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
@@ -275,7 +269,7 @@ export class RibbonScene {
       const initialH = 391;
       const initialW = initialH * aspect;
 
-      const placeholderTex = this.createPlaceholderPoster(project.title, project.category);
+      const placeholderTex = this.createPlaceholderPoster();
       const { canvas: overlayCanvas, texture: overlayTex } = this.createOverlayCanvas(
         project.title,
         initialW,
@@ -352,6 +346,9 @@ export class RibbonScene {
             tex.generateMipmaps = true;
             if (this.renderer) {
               tex.anisotropy = Math.min(this.renderer.capabilities.getMaxAnisotropy(), 8);
+              try {
+                this.renderer.initTexture(tex);
+              } catch {}
             }
             
             // Set the final texture as the media texture
@@ -362,15 +359,22 @@ export class RibbonScene {
               material.uniforms.u_crop.value = this.calculateCoverCrop(cardItem.aspect, mediaAspect);
             }
             
-            // Trigger transition in animate loop
+            // Set loaded state immediately at 100% full brightness
             cardItem.targetLoadedValue = 1.0;
+            cardItem.loadedValue = 1.0;
+            material.uniforms.u_loaded.value = 1.0;
+            material.needsUpdate = true;
             cardItem.posterTexture = tex;
 
             loadedCount++;
             this.onLoadProgress(loadedCount, total);
           },
           undefined,
-          () => {
+          (err) => {
+            console.warn(`[WEBLAB Hero] Failed texture load for project "${project.title}":`, err);
+            cardItem.targetLoadedValue = 1.0;
+            cardItem.loadedValue = 1.0;
+            material.uniforms.u_loaded.value = 1.0;
             loadedCount++;
             this.onLoadProgress(loadedCount, total);
           }
@@ -628,7 +632,6 @@ export class RibbonScene {
   private bindEvents() {
     window.addEventListener('resize', this.onResize, { passive: true });
     window.addEventListener('scroll', this.onWindowScroll, { passive: true });
-    this.container.addEventListener('wheel', this.onWheel, { passive: true });
     this.container.addEventListener('pointerdown', this.onPointerDown);
     this.container.addEventListener('pointermove', this.onPointerMove);
     this.container.addEventListener('pointerup', this.onPointerUp);

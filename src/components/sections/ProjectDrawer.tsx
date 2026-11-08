@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Project } from '../../types/portfolio';
+import { getMainCategory } from '../../lib/portfolio-api';
 import { X, ExternalLink, Globe } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -12,6 +13,8 @@ interface ProjectDrawerProps {
   onSelectProject: (project: Project) => void;
 }
 
+type MainCatKey = 'all' | 'Site Vitrine' | 'E-Commerce' | 'Web Application & SaaS';
+
 export const ProjectDrawer: React.FC<ProjectDrawerProps> = ({
   isOpen,
   onClose,
@@ -20,14 +23,24 @@ export const ProjectDrawer: React.FC<ProjectDrawerProps> = ({
   onSelectProject,
 }) => {
   const { t } = useLanguage();
-  const [filterCategory, setFilterCategory] = useState<string>('all');
+  const [filterCategory, setFilterCategory] = useState<MainCatKey>('all');
 
-  const categories = ['all', ...Array.from(new Set(projects.map((p) => p.category)))];
+  const filterTabs: Array<{ id: MainCatKey; label: string }> = [
+    { id: 'all', label: t.drawer.allCategory },
+    { id: 'Site Vitrine', label: t.categories.siteVitrine },
+    { id: 'E-Commerce', label: t.categories.eCommerce },
+    { id: 'Web Application & SaaS', label: t.categories.webAppSaas },
+  ];
+
+  const getCategoryCount = (catId: MainCatKey) => {
+    if (catId === 'all') return projects.length;
+    return projects.filter((p) => getMainCategory(p) === catId).length;
+  };
 
   const filteredProjects =
     filterCategory === 'all'
       ? projects
-      : projects.filter((p) => p.category === filterCategory);
+      : projects.filter((p) => getMainCategory(p) === filterCategory);
 
   return (
     <AnimatePresence>
@@ -131,19 +144,30 @@ export const ProjectDrawer: React.FC<ProjectDrawerProps> = ({
 
                 {/* Categories filter */}
                 <div className="flex gap-2 overflow-x-auto pb-3 mb-4 scrollbar-none font-mono-tech text-xs">
-                  {categories.map((cat) => (
-                    <button
-                      key={cat}
-                      onClick={() => setFilterCategory(cat)}
-                      className={`px-3 py-1.5 rounded-md border transition-colors whitespace-nowrap ${
-                        filterCategory === cat
-                          ? 'bg-white text-[#0D1321] border-white font-semibold'
-                          : 'bg-[#151C2C] text-[#8A95A5] border-white/10 hover:text-white'
-                      }`}
-                    >
-                      {cat === 'all' ? t.drawer.allCategory : cat.toUpperCase()}
-                    </button>
-                  ))}
+                  {filterTabs.map((tab) => {
+                    const count = getCategoryCount(tab.id);
+                    const isActive = filterCategory === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        onClick={() => setFilterCategory(tab.id)}
+                        className={`px-3 py-1.5 rounded-md border transition-all whitespace-nowrap flex items-center gap-2 cursor-pointer ${
+                          isActive
+                            ? 'bg-white text-[#0D1321] border-white font-semibold shadow'
+                            : 'bg-[#151C2C] text-[#8A95A5] border-white/10 hover:text-white'
+                        }`}
+                      >
+                        <span>{tab.label}</span>
+                        <span
+                          className={`px-1.5 py-0.2 rounded text-[10px] ${
+                            isActive ? 'bg-[#0D1321] text-white' : 'bg-white/10 text-[#8A95A5]'
+                          }`}
+                        >
+                          {count}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
 
                 {/* List of projects */}

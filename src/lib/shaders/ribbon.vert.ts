@@ -99,11 +99,6 @@ void main() {
     wp.y = temp;
   }
 
-  // Card scale constraint: strictly bound wp.z so perspective projection never balloons cards.
-  // Camera is at (0, 0, 41.18). Clamping wp.z to [-35.0, 3.0] guarantees camera distance >= 38.18,
-  // preventing cards from ever becoming excessively enlarged during heavy scrolling.
-  wp.z = clamp(wp.z, -35.0, 3.0);
-
   vWorldPos = wp;
   vZVal = wp.z;
 

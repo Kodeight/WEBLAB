@@ -86,24 +86,14 @@ export const WebGLHero: React.FC<WebGLHeroProps> = ({
 
       if (!sceneRef.current || e.ctrlKey) return;
       const scene = sceneRef.current;
-
-      // Normalize wheel delta across hardware (mouse wheel notches vs trackpad continuous)
       const rawDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       let delta = rawDelta;
-      if (e.deltaMode === 1) {
-        // Line delta mode (standard wheel notch)
-        delta = rawDelta * 18;
-      } else if (e.deltaMode === 2) {
-        // Page delta mode - clamp to single page step
-        delta = Math.sign(rawDelta) * 120;
-      }
-
-      // Clamp individual wheel delta to eliminate massive position jumps from aggressive flicks
-      const clampedDelta = Math.max(-120, Math.min(120, delta));
+      if (e.deltaMode === 1) delta *= 16;
+      else if (e.deltaMode === 2) delta *= window.innerHeight;
 
       // Prevent default vertical page scroll ONLY when hovering directly over the ribbon container
       e.preventDefault();
-      scene.pushScroll(clampedDelta);
+      scene.pushScroll(delta * 1.3);
     };
 
     // MOBILE VERTICAL TOUCH SWIPE WITH BOUNDARY RELEASE
@@ -177,7 +167,8 @@ export const WebGLHero: React.FC<WebGLHeroProps> = ({
         className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing z-0"
       />
 
-      {/* Atmospheric WEBLAB Blue Edge Fade Overlays — MOBILE ONLY (Desktop side fades removed as requested) */}
+
+
       {/* Mobile Top Edge Fade */}
       <div className="md:hidden absolute top-0 left-0 right-0 h-28 sm:h-36 bg-gradient-to-b from-[#0D1321] via-[#0D1321]/80 to-transparent pointer-events-none z-10" />
 

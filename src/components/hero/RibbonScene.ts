@@ -56,6 +56,7 @@ export class RibbonScene {
   private current = 0;
   private pendingWheel = 0;
   private lastWheelTime = 0;
+  private smoothDeform = 0;
 
   private isDragging = false;
   private dragStartX = 0;
@@ -533,8 +534,12 @@ export class RibbonScene {
       this.target = newTarget;
       return moved;
     } else {
-      // Desktop infinite loop
-      this.target += delta;
+      // Desktop infinite loop: cap maximum lead between target and current to prevent velocity runaway
+      const maxLead = Math.max(this.cardHeightPx * 2.0, 750);
+      this.target = Math.max(
+        this.current - maxLead,
+        Math.min(this.current + maxLead, this.target + delta)
+      );
       return true;
     }
   }
@@ -556,22 +561,14 @@ export class RibbonScene {
 
   private onWheel = (e: WheelEvent) => {
     if (e.ctrlKey) return;
-    const now = performance.now();
     const rawDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     let delta = rawDelta;
 
     if (e.deltaMode === 1) delta *= 16;
-    else if (e.deltaMode === 2) delta *= window.innerHeight;
+    else if (e.deltaMode === 2) delta = Math.sign(rawDelta) * 120;
 
-    // Big flick handling
-    const isBurst = now - this.lastWheelTime < 30;
-    this.lastWheelTime = now;
-
-    if (Math.abs(delta) >= 40 && !isBurst) {
-      this.pendingWheel += delta * 2.5;
-    } else {
-      this.pushScroll(delta * 1.25);
-    }
+    const clamped = Math.max(-120, Math.min(120, delta));
+    this.pushScroll(clamped);
   };
 
   private onPointerDown = (e: PointerEvent) => {
@@ -645,24 +642,31 @@ export class RibbonScene {
 
     const dt = Math.min(this.clock.getDelta(), 0.05);
 
-    // Easing pending wheel pool
+    // Easing pending wheel pool with frame-rate independent exponential decay
     if (Math.abs(this.pendingWheel) > 0.01) {
-      const step = this.pendingWheel * (1.0 - Math.pow(1.0 - 0.22, Math.min(dt * 60, 4)));
+      const step = this.pendingWheel * (1.0 - Math.exp(-12.0 * dt));
       this.pushScroll(step);
       this.pendingWheel -= step;
     } else {
       this.pendingWheel = 0;
     }
 
-    // Ratio easing target -> current
-    const ratio = Math.min(dt * 60, 2);
-    this.current += (this.target - this.current) * 0.12 * ratio;
+    // Frame-rate independent exponential damping toward target position
+    const dampingRate = 7.2;
+    const diff = (this.target - this.current) * (1.0 - Math.exp(-dampingRate * dt));
 
-    // Velocity & momentum depth deformation
-    const N = this.isMobile ? 245 : 550;
-    const tVal = Math.tanh((this.target - this.current) / N);
-    const vel = tVal * Math.abs(tVal);
-    const rVal = Math.min(1.0, Math.abs(vel));
+    // Enforce strict maximum scroll speed (2200 px/sec) to prevent chaotic acceleration
+    const maxSpeed = 2200;
+    const maxFrameStep = maxSpeed * dt;
+    const clampedStep = Math.max(-maxFrameStep, Math.min(maxFrameStep, diff));
+    this.current += clampedStep;
+
+    // Controlled velocity calculation
+    const currentVel = Math.abs(clampedStep) / Math.max(dt, 0.001);
+    const normVel = Math.min(1.0, currentVel / maxSpeed);
+
+    // Smooth dynamic deformation with exponential decay to prevent scale/shape spikes
+    this.smoothDeform += (normVel - this.smoothDeform) * (1.0 - Math.exp(-6.0 * dt));
 
     const vh = this.container.clientHeight || window.innerHeight;
     const vw = this.container.clientWidth || window.innerWidth;
@@ -670,11 +674,12 @@ export class RibbonScene {
     const W = H * (vw / vh);
     const k = (2 * H) / vh;
 
+    // Stable 3D ribbon curve: retains subtle dynamic depth without card ballooning
     const currentD = this.isMobile
-      ? H * 0.18 * 1.1 * rVal
-      : W * 0.2 * (1.0 + 1.1 * rVal);
+      ? H * 0.18
+      : W * 0.18 * (1.0 + 0.15 * this.smoothDeform);
 
-    const currentV = this.isMobile ? 0.0 : rVal;
+    const currentV = this.isMobile ? 0.0 : 0.25 * this.smoothDeform;
 
     this.raycaster.setFromCamera(this.mouse, this.camera);
     const cardMeshes = this.cards.map((c) => c.mesh);

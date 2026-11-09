@@ -35,61 +35,64 @@ export const HeaderNavbar: React.FC<{ onOpenArchive?: () => void }> = ({ onOpenA
             : 'bg-transparent py-5 sm:py-6'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 flex items-center justify-between">
-          {/* Logo & Brand Monogram (Logo ONLY) */}
-          <Link
-            to="/"
-            className="flex items-center group focus:outline-none focus-visible:ring-1 focus-visible:ring-white/40 rounded"
-            aria-label="WEBLAB Creative Agency Homepage"
-          >
-            <img
-              src="/weblab-logo-trimmed.webp"
-              alt="WEBLAB Logo"
-              className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-md"
-            />
-          </Link>
+        <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 grid grid-cols-2 md:grid-cols-3 items-center">
+          {/* 1. Left: WEBLAB logo */}
+          <div className="flex items-center justify-start">
+            <Link
+              to="/"
+              className="flex items-center group focus:outline-none focus-visible:ring-1 focus-visible:ring-white/40 rounded"
+              aria-label="WEBLAB Creative Agency Homepage"
+            >
+              <img
+                src="/weblab-logo-trimmed.webp"
+                alt="WEBLAB Logo"
+                className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-md"
+              />
+            </Link>
+          </div>
 
-          {/* Navigation Links */}
-          <div className="flex items-center gap-4 sm:gap-8">
-            <nav className="hidden md:flex items-center gap-6 lg:gap-8 font-mono-tech text-xs tracking-widest text-[#8A95A5]">
-              <Link
-                to="/work"
-                className={`transition-colors duration-200 hover:text-white ${
-                  location.pathname === '/work' || location.pathname.startsWith('/work/')
-                    ? 'text-white font-semibold'
-                    : ''
-                }`}
-              >
-                {t.nav.allProjects || 'WORK'}
-              </Link>
-              <Link
-                to="/services"
-                className={`transition-colors duration-200 hover:text-white ${
-                  location.pathname === '/services' || location.pathname.startsWith('/services/')
-                    ? 'text-white font-semibold'
-                    : ''
-                }`}
-              >
-                {t.nav.capabilities || 'SERVICES'}
-              </Link>
-              <Link
-                to="/about"
-                className={`transition-colors duration-200 hover:text-white ${
-                  location.pathname === '/about' ? 'text-white font-semibold' : ''
-                }`}
-              >
-                {t.nav.about || 'ABOUT'}
-              </Link>
-              <Link
-                to="/contact"
-                className={`transition-colors duration-200 hover:text-white ${
-                  location.pathname === '/contact' ? 'text-white font-semibold' : ''
-                }`}
-              >
-                {t.nav.contact || 'CONTACT'}
-              </Link>
-            </nav>
+          {/* 2. Center: Navigation links (desktop only, centered horizontally) */}
+          <nav className="hidden md:flex items-center justify-center gap-6 lg:gap-8 font-mono-tech text-xs tracking-widest text-[#8A95A5]">
+            <Link
+              to="/work"
+              className={`transition-colors duration-200 hover:text-white ${
+                location.pathname === '/work' || location.pathname.startsWith('/work/')
+                  ? 'text-white font-semibold'
+                  : ''
+              }`}
+            >
+              {t.nav.allProjects || 'WORK'}
+            </Link>
+            <Link
+              to="/services"
+              className={`transition-colors duration-200 hover:text-white ${
+                location.pathname === '/services' || location.pathname.startsWith('/services/')
+                  ? 'text-white font-semibold'
+                  : ''
+              }`}
+            >
+              {t.nav.capabilities || 'SERVICES'}
+            </Link>
+            <Link
+              to="/about"
+              className={`transition-colors duration-200 hover:text-white ${
+                location.pathname === '/about' ? 'text-white font-semibold' : ''
+              }`}
+            >
+              {t.nav.about || 'ABOUT'}
+            </Link>
+            <Link
+              to="/contact"
+              className={`transition-colors duration-200 hover:text-white ${
+                location.pathname === '/contact' ? 'text-white font-semibold' : ''
+              }`}
+            >
+              {t.nav.contact || 'CONTACT'}
+            </Link>
+          </nav>
 
+          {/* 3. Right: Language selector, CTA button & mobile menu button */}
+          <div className="flex items-center justify-end gap-3 sm:gap-6 lg:gap-8">
             {/* Language Switcher: hidden on mobile, shown on tablet/desktop */}
             <div className="hidden md:block">
               <LanguageSwitcher />

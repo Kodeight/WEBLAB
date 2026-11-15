@@ -19,13 +19,6 @@ export const HeaderNavbar: React.FC<{ onOpenArchive?: () => void }> = ({ onOpenA
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = [
-    { label: t.nav.capabilities || 'SERVICES', path: '/services' },
-    { label: t.nav.allProjects || 'WORK', path: '/work' },
-    { label: t.nav.about || 'ABOUT', path: '/about' },
-    { label: t.nav.contact || 'CONTACT', path: '/contact' },
-  ];
-
   return (
     <>
       <header
@@ -35,12 +28,12 @@ export const HeaderNavbar: React.FC<{ onOpenArchive?: () => void }> = ({ onOpenA
             : 'bg-transparent py-5 sm:py-6'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 grid grid-cols-2 md:grid-cols-3 items-center">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 xl:px-16 2xl:px-20 grid grid-cols-2 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4">
           {/* 1. Left: WEBLAB logo */}
-          <div className="flex items-center justify-start">
+          <div className="flex items-center justify-start justify-self-start shrink-0">
             <Link
               to="/"
-              className="flex items-center group focus:outline-none focus-visible:ring-1 focus-visible:ring-white/40 rounded"
+              className="flex items-center group focus:outline-none focus-visible:ring-1 focus-visible:ring-white/40 rounded shrink-0"
               aria-label="WEBLAB Creative Agency Homepage"
             >
               <img
@@ -51,11 +44,14 @@ export const HeaderNavbar: React.FC<{ onOpenArchive?: () => void }> = ({ onOpenA
             </Link>
           </div>
 
-          {/* 2. Center: Navigation links (desktop only, centered horizontally) */}
-          <nav className="hidden md:flex items-center justify-center gap-6 lg:gap-8 font-mono-tech text-xs tracking-widest text-[#8A95A5]">
+          {/* 2. Center: Navigation links (desktop only, single-line centered horizontally) */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center justify-center justify-self-center gap-4 lg:gap-5 xl:gap-7 font-mono-tech text-[11px] xl:text-xs tracking-wider xl:tracking-widest text-[#8A95A5] whitespace-nowrap"
+          >
             <Link
               to="/work"
-              className={`transition-colors duration-200 hover:text-white ${
+              className={`inline-flex items-center whitespace-nowrap leading-none py-1 transition-colors duration-200 hover:text-white ${
                 location.pathname === '/work' || location.pathname.startsWith('/work/')
                   ? 'text-white font-semibold'
                   : ''
@@ -65,7 +61,7 @@ export const HeaderNavbar: React.FC<{ onOpenArchive?: () => void }> = ({ onOpenA
             </Link>
             <Link
               to="/services"
-              className={`transition-colors duration-200 hover:text-white ${
+              className={`inline-flex items-center whitespace-nowrap leading-none py-1 transition-colors duration-200 hover:text-white ${
                 location.pathname === '/services' || location.pathname.startsWith('/services/')
                   ? 'text-white font-semibold'
                   : ''
@@ -75,7 +71,7 @@ export const HeaderNavbar: React.FC<{ onOpenArchive?: () => void }> = ({ onOpenA
             </Link>
             <Link
               to="/about"
-              className={`transition-colors duration-200 hover:text-white ${
+              className={`inline-flex items-center whitespace-nowrap leading-none py-1 transition-colors duration-200 hover:text-white ${
                 location.pathname === '/about' ? 'text-white font-semibold' : ''
               }`}
             >
@@ -83,7 +79,7 @@ export const HeaderNavbar: React.FC<{ onOpenArchive?: () => void }> = ({ onOpenA
             </Link>
             <Link
               to="/contact"
-              className={`transition-colors duration-200 hover:text-white ${
+              className={`inline-flex items-center whitespace-nowrap leading-none py-1 transition-colors duration-200 hover:text-white ${
                 location.pathname === '/contact' ? 'text-white font-semibold' : ''
               }`}
             >
@@ -92,19 +88,19 @@ export const HeaderNavbar: React.FC<{ onOpenArchive?: () => void }> = ({ onOpenA
           </nav>
 
           {/* 3. Right: Language selector, CTA button & mobile menu button */}
-          <div className="flex items-center justify-end gap-3 sm:gap-6 lg:gap-8">
+          <div className="flex items-center justify-end justify-self-end gap-3 lg:gap-4 xl:gap-6 shrink-0">
             {/* Language Switcher: hidden on mobile, shown on tablet/desktop */}
-            <div className="hidden md:block">
-              <LanguageSwitcher />
+            <div className="hidden md:flex items-center shrink-0">
+              <LanguageSwitcher popover />
             </div>
 
             {/* CTA Button */}
             <Link
               to="/contact"
-              className="hidden lg:flex items-center gap-1.5 px-4 py-2 bg-white text-[#0D1321] hover:bg-slate-200 rounded text-xs font-mono-tech font-bold tracking-wider transition-all duration-200 shadow-md"
+              className="hidden lg:inline-flex items-center gap-1.5 px-3.5 xl:px-4 py-2 bg-white text-[#0D1321] hover:bg-slate-200 rounded text-[11px] xl:text-xs font-mono-tech font-bold tracking-wider transition-all duration-200 shadow-md whitespace-nowrap leading-none shrink-0"
             >
               <span>{t.nav.letsTalk || "LET'S TALK"}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
             </Link>
 
             {/* Mobile Menu Button */}

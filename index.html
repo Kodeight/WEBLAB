@@ -14,10 +14,47 @@
     <meta name="theme-color" content="#0D1321" />
     <meta name="color-scheme" content="dark" />
 
-    <!-- Favicon & Icons -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/webp" href="/weblab-logo-trimmed.webp" />
+    <!-- Theme-Aware Favicon & Icons (Dark & Light browser themes) -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/webp" href="/weblab-logo-trimmed.webp" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/x-icon" href="/favicon-light.ico" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/webp" href="/weblab-logo-trimmed-dark.webp" media="(prefers-color-scheme: light)" />
     <link rel="apple-touch-icon" href="/weblab-logo-trimmed.webp" />
+    <script>
+      (function () {
+        var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+        function syncThemeFavicon(isDark) {
+          var head = document.head;
+          if (!head) return;
+          var oldIcons = head.querySelectorAll('link[data-dynamic-favicon="true"]');
+          for (var i = 0; i < oldIcons.length; i++) {
+            oldIcons[i].parentNode.removeChild(oldIcons[i]);
+          }
+          var ico = document.createElement('link');
+          ico.rel = 'icon';
+          ico.type = 'image/x-icon';
+          ico.href = isDark ? '/favicon.ico' : '/favicon-light.ico';
+          ico.setAttribute('data-dynamic-favicon', 'true');
+
+          var webp = document.createElement('link');
+          webp.rel = 'icon';
+          webp.type = 'image/webp';
+          webp.href = isDark ? '/weblab-logo-trimmed.webp' : '/weblab-logo-trimmed-dark.webp';
+          webp.setAttribute('data-dynamic-favicon', 'true');
+
+          head.appendChild(ico);
+          head.appendChild(webp);
+        }
+        if (mq) {
+          syncThemeFavicon(mq.matches);
+          if (mq.addEventListener) {
+            mq.addEventListener('change', function (e) { syncThemeFavicon(e.matches); });
+          } else if (mq.addListener) {
+            mq.addListener(function (e) { syncThemeFavicon(e.matches); });
+          }
+        }
+      })();
+    </script>
 
     <!-- OpenGraph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />

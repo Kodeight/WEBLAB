@@ -5,9 +5,13 @@ import { motion, AnimatePresence } from 'motion/react';
 
 interface LanguageSwitcherProps {
   className?: string;
+  popover?: boolean;
 }
 
-export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className = '' }) => {
+export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
+  className = '',
+  popover = false,
+}) => {
   const { language, setLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -69,11 +73,13 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ className = 
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.92, x: -6 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            exit={{ opacity: 0, scale: 0.92, x: -6 }}
+            initial={popover ? { opacity: 0, scale: 0.94, y: -4 } : { opacity: 0, scale: 0.92, x: -6 }}
+            animate={popover ? { opacity: 1, scale: 1, y: 0 } : { opacity: 1, scale: 1, x: 0 }}
+            exit={popover ? { opacity: 0, scale: 0.94, y: -4 } : { opacity: 0, scale: 0.92, x: -6 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="flex items-center text-xs font-mono-tech bg-[#151C2C]/95 border border-white/10 rounded-lg p-1 backdrop-blur-xl shadow-xl gap-1"
+            className={`${
+              popover ? 'absolute top-full right-0 mt-2 z-50' : ''
+            } flex items-center text-xs font-mono-tech bg-[#151C2C]/95 border border-white/10 rounded-lg p-1 backdrop-blur-xl shadow-xl gap-1 whitespace-nowrap`}
           >
             <button
               type="button"

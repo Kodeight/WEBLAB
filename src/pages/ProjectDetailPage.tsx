@@ -83,22 +83,6 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projects }
           </div>
         </div>
 
-        {/* Key Business Metrics Row */}
-        {project.metrics && project.metrics.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 p-6 sm:p-8 bg-[#151C2C]/50 border border-white/10 rounded-2xl mb-16 shadow-2xl">
-            {project.metrics.map((m, i) => (
-              <div key={i} className="space-y-1">
-                <span className="font-mono-tech text-xs text-[#8A95A5] uppercase tracking-wider block">
-                  {m.label}
-                </span>
-                <span className="font-display text-xl min-[400px]:text-2xl sm:text-3xl font-black text-white">
-                  {m.value}
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
-
         {/* High-Res Hero Image Banner */}
         <div className="relative aspect-[16/10] sm:aspect-[21/9] w-full rounded-2xl overflow-hidden border border-white/10 bg-[#0D1321] shadow-2xl mb-20">
           <img

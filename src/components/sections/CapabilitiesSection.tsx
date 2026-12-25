@@ -17,10 +17,10 @@ export const CapabilitiesSection: React.FC = () => {
         {/* Section Header with Monumental Display Typography & Staggered Entrance */}
         <div className="mb-20">
           <motion.div
-            initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
-            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="font-mono-tech text-xs tracking-widest text-[#8A95A5] uppercase mb-4"
           >
             {t.capabilities.tag}
@@ -30,17 +30,17 @@ export const CapabilitiesSection: React.FC = () => {
           <div className="mb-8 max-w-5xl">
             <AnimatedText
               text={t.capabilities.heading}
-              className="font-display text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight text-white leading-[1.02]"
+              className="font-display text-[clamp(1.5rem,6.8vw,2.65rem)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight text-white leading-[1.06] sm:leading-[1.02]"
             />
           </div>
 
           {/* Three Business Outcomes with Blur-to-Sharp Scroll Reveal */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 border-t border-white/10">
             <motion.div
-              initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.7, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.55, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
               className="flex items-start gap-4 p-4 rounded-xl bg-[#151C2C]/30 border border-white/5"
             >
               <div className="p-3 bg-[#151C2C] border border-white/10 rounded-lg text-white shrink-0">
@@ -57,10 +57,10 @@ export const CapabilitiesSection: React.FC = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
               className="flex items-start gap-4 p-4 rounded-xl bg-[#151C2C]/30 border border-white/5"
             >
               <div className="p-3 bg-[#151C2C] border border-white/10 rounded-lg text-white shrink-0">
@@ -77,10 +77,10 @@ export const CapabilitiesSection: React.FC = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="flex items-start gap-4 p-4 rounded-xl bg-[#151C2C]/30 border border-white/5"
             >
               <div className="p-3 bg-[#151C2C] border border-white/10 rounded-lg text-white shrink-0">
@@ -101,16 +101,16 @@ export const CapabilitiesSection: React.FC = () => {
         {/* 2-Column Layout: Sticky Left Column & Interactive Right Accordion */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <motion.div
-            initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
-            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-4 lg:sticky lg:top-28"
           >
             <span className="font-mono-tech text-xs tracking-widest text-[#8A95A5] uppercase block mb-3">
               {t.capabilities.methodology.tag}
             </span>
-            <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white mb-4">
+            <h3 className="font-display text-xl min-[400px]:text-2xl sm:text-3xl font-semibold text-white mb-4">
               {t.capabilities.methodology.title}
             </h3>
             <p className="text-sm text-[#8A95A5] leading-relaxed mb-6">
@@ -132,10 +132,10 @@ export const CapabilitiesSection: React.FC = () => {
               return (
                 <motion.div
                   key={cap.id}
-                  initial={{ opacity: 0, y: 25, filter: 'blur(8px)' }}
-                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{ duration: 0.55, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
                   className="py-6 sm:py-8 group"
                 >
                   <button
@@ -143,11 +143,11 @@ export const CapabilitiesSection: React.FC = () => {
                     className="w-full flex items-center justify-between text-left focus:outline-none"
                     aria-expanded={isOpen}
                   >
-                    <div className="flex items-baseline gap-4 sm:gap-6">
-                      <span className="font-mono-tech text-xs sm:text-sm text-[#8A95A5] group-hover:text-white transition-colors">
+                    <div className="flex items-baseline gap-3 sm:gap-6 pr-3">
+                      <span className="font-mono-tech text-xs sm:text-sm text-[#8A95A5] group-hover:text-white transition-colors shrink-0">
                         {cap.number}
                       </span>
-                      <h4 className="font-display text-xl sm:text-2xl font-semibold text-white group-hover:text-slate-200 transition-colors">
+                      <h4 className="font-display text-base min-[390px]:text-lg min-[480px]:text-xl sm:text-2xl font-semibold text-white group-hover:text-slate-200 transition-colors">
                         {cap.title}
                       </h4>
                     </div>

@@ -3,6 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <script>
+      (function () {
+        try {
+          var redirect = sessionStorage.getItem('weblab_spa_redirect');
+          if (redirect) {
+            sessionStorage.removeItem('weblab_spa_redirect');
+            if (redirect.charAt(0) === '/') {
+              window.history.replaceState(null, '', redirect);
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
     
     <!-- Primary Page Title & Meta Tags -->
     <title>WEBLAB – Creative Lab & Website Development Agency</title>

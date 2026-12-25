@@ -51,5 +51,6 @@ void main() {
   }
 
   gl_FragColor = vec4(rgb, alphaMask * u_alpha);
+  #include <colorspace_fragment>
 }
 `;

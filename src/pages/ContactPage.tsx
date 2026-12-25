@@ -56,9 +56,9 @@ export const ContactPage: React.FC = () => {
           </span>
           <AnimatedText
             text="START A NEW COLLABORATION."
-            className="font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white block leading-none mb-6"
+            className="font-display text-[clamp(1.5rem,6.8vw,2.6rem)] sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-white block leading-[1.06] sm:leading-none mb-6"
           />
-          <p className="text-base sm:text-xl text-[#8A95A5] font-light leading-relaxed">
+          <p className="text-sm min-[400px]:text-base sm:text-xl text-[#8A95A5] font-light leading-relaxed">
             Have a digital flagship, WebGL project, or custom software challenge? Tell us about your goals and specifications below.
           </p>
         </div>
@@ -100,7 +100,7 @@ export const ContactPage: React.FC = () => {
                   <div className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-white mb-2">
                     <CheckCircle2 className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                  <h3 className="font-display text-xl min-[400px]:text-2xl sm:text-3xl font-bold text-white">
                     {t.contact.form.successTitle}
                   </h3>
                   <p className="text-sm text-[#8A95A5] max-w-md leading-relaxed">
@@ -250,7 +250,7 @@ export const ContactPage: React.FC = () => {
                     onClick={() => setActiveFaq(isOpen ? null : idx)}
                     className="w-full flex items-center justify-between text-left focus:outline-none cursor-pointer"
                   >
-                    <span className="font-display font-bold text-base sm:text-lg text-white">
+                    <span className="font-display font-bold text-sm min-[400px]:text-base sm:text-lg text-white pr-3">
                       {faq.q}
                     </span>
                     <div className="p-1.5 rounded bg-[#0D1321] border border-white/10 text-white">

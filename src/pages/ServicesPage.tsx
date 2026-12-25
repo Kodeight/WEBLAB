@@ -72,9 +72,9 @@ export const ServicesPage: React.FC = () => {
           </span>
           <AnimatedText
             text="FULL-STACK CAPABILITIES."
-            className="font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white block leading-none mb-6"
+            className="font-display text-[clamp(1.5rem,6.8vw,2.6rem)] sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-white block leading-[1.06] sm:leading-none mb-6"
           />
-          <p className="text-base sm:text-lg text-[#8A95A5] font-light leading-relaxed">
+          <p className="text-sm min-[400px]:text-base sm:text-lg text-[#8A95A5] font-light leading-relaxed">
             We partner with forward-thinking businesses and brands to engineer digital products, custom WebGL experiences, and high-performance web architecture that drive commercial leverage.
           </p>
         </div>
@@ -84,11 +84,11 @@ export const ServicesPage: React.FC = () => {
           {servicesList.map((service, idx) => (
             <motion.div
               key={service.slug}
-              initial={{ opacity: 0, y: 35, filter: 'blur(10px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.75, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="p-8 sm:p-12 bg-[#151C2C]/50 border border-white/10 rounded-3xl relative hover:border-white/25 transition-all shadow-2xl"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.55, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+              className="p-6 sm:p-12 bg-[#151C2C]/50 border border-white/10 rounded-3xl relative hover:border-white/25 transition-colors shadow-2xl"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                 {/* Left Column: Number, Title, Overview */}
@@ -102,7 +102,7 @@ export const ServicesPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <h2 className="font-display text-2xl sm:text-4xl font-bold text-white">
+                  <h2 className="font-display text-xl min-[400px]:text-2xl sm:text-4xl font-bold text-white">
                     {service.title}
                   </h2>
 

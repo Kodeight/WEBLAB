@@ -57,9 +57,9 @@ export const WorkPage: React.FC<WorkPageProps> = ({ projects }) => {
           </span>
           <AnimatedText
             text="ALL CLIENT DELIVERABLES."
-            className="font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white block leading-none mb-6"
+            className="font-display text-[clamp(1.5rem,6.8vw,2.6rem)] sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-white block leading-[1.06] sm:leading-none mb-6"
           />
-          <p className="text-base sm:text-lg text-[#8A95A5] font-light max-w-2xl leading-relaxed">
+          <p className="text-sm min-[400px]:text-base sm:text-lg text-[#8A95A5] font-light max-w-2xl leading-relaxed">
             A comprehensive catalog of digital flagships, web applications, 3D WebGL experiences, and custom software engineered by WEBLAB.
           </p>
         </div>
@@ -129,10 +129,10 @@ export const WorkPage: React.FC<WorkPageProps> = ({ projects }) => {
             {filtered.map((proj, idx) => (
               <motion.div
                 key={proj.id}
-                initial={{ opacity: 0, y: 25, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 0.5, delay: Math.min(idx * 0.05, 0.3) }}
-                className="group bg-[#151C2C]/60 border border-white/10 rounded-2xl overflow-hidden hover:border-white/30 transition-all flex flex-col justify-between shadow-xl"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: Math.min(idx * 0.04, 0.24), ease: [0.16, 1, 0.3, 1] }}
+                className="group bg-[#151C2C]/60 border border-white/10 rounded-2xl overflow-hidden hover:border-white/30 transition-colors flex flex-col justify-between shadow-xl"
               >
                 <div>
                   <Link
@@ -156,7 +156,7 @@ export const WorkPage: React.FC<WorkPageProps> = ({ projects }) => {
                     <span className="font-mono-tech text-[11px] text-[#8A95A5] uppercase tracking-wider block">
                       {proj.category}
                     </span>
-                    <h3 className="font-display font-bold text-xl text-white group-hover:text-slate-200 transition-colors">
+                    <h3 className="font-display font-bold text-lg min-[400px]:text-xl text-white group-hover:text-slate-200 transition-colors">
                       {proj.title}
                     </h3>
                     <p className="text-xs text-[#8A95A5] leading-relaxed line-clamp-2">

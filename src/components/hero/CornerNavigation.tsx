@@ -1,12 +1,9 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { Project } from '../../types/portfolio';
 import { ChevronLeft, ChevronRight, Layers, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface CornerNavigationProps {
-  hoveredProject: Project | null;
   onPrev: () => void;
   onNext: () => void;
   onOpenArchive: () => void;
@@ -14,7 +11,6 @@ interface CornerNavigationProps {
 }
 
 export const CornerNavigation: React.FC<CornerNavigationProps> = ({
-  hoveredProject,
   onPrev,
   onNext,
   onOpenArchive,
@@ -24,43 +20,8 @@ export const CornerNavigation: React.FC<CornerNavigationProps> = ({
 
   return (
     <div className="absolute inset-0 pointer-events-none z-30 flex flex-col justify-between p-6 sm:p-10 select-none pt-24 sm:pt-28">
-        {/* Spacer for global HeaderNavbar */}
-        <div />
-
-      {/* Middle Center Info Pill (When Hovering or Navigating) */}
-      <div className="flex flex-col items-center justify-center text-center">
-        {hoveredProject && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="pointer-events-auto bg-[#151C2C]/80 backdrop-blur-md border border-white/10 px-5 py-2.5 rounded-full shadow-2xl flex items-center gap-4"
-          >
-            <div className="flex items-center gap-2">
-              <span className="font-mono-tech text-[11px] text-[#8A95A5]">
-                {hoveredProject.number}
-              </span>
-              <span className="font-display font-semibold text-sm text-white">
-                {hoveredProject.title}
-              </span>
-            </div>
-            <span className="text-white/20 text-xs">/</span>
-            <span className="font-mono-tech text-[11px] text-[#8A95A5]">
-              {hoveredProject.category}
-            </span>
-            <a
-              href={hoveredProject.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/70 hover:text-white transition-colors ml-1"
-              aria-label={`Open ${hoveredProject.title} in new tab`}
-            >
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </motion.div>
-        )}
-      </div>
+      {/* Spacer for global HeaderNavbar */}
+      <div />
 
       {/* Bottom Bar: Projects Navigation & Contact Action */}
       <div className="flex items-end justify-between w-full">

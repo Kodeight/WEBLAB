@@ -6,6 +6,7 @@ import { Project } from '../types/portfolio';
 import { getProjectBySlugOrId, getAllEnrichedProjects } from '../lib/project-details';
 import { AnimatedText } from '../components/ui/AnimatedText';
 import { Footer } from '../components/layout/Footer';
+import { NotFoundPage } from './NotFoundPage';
 
 interface ProjectDetailPageProps {
   projects: Project[];
@@ -23,21 +24,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projects }
   const project = slug ? getProjectBySlugOrId(slug, allProjects) : undefined;
 
   if (!project) {
-    return (
-      <div className="min-h-screen bg-[#0D1321] pt-36 pb-28 px-6 text-center text-white flex flex-col items-center justify-center">
-        <Layers className="w-12 h-12 text-[#8A95A5] mb-4" />
-        <h1 className="font-display text-3xl font-bold mb-2">Case Study Not Found</h1>
-        <p className="text-[#8A95A5] text-sm mb-8">
-          The project record "{slug}" does not exist in the active archive.
-        </p>
-        <Link
-          to="/work"
-          className="px-6 py-3 bg-white text-[#0D1321] font-mono-tech text-xs font-bold rounded-lg"
-        >
-          RETURN TO ARCHIVE
-        </Link>
-      </div>
-    );
+    return <NotFoundPage />;
   }
 
   // Find previous and next projects for bottom navigation bar
@@ -71,10 +58,10 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projects }
 
           <AnimatedText
             text={project.title}
-            className="font-display text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight text-white block leading-[1.02] mb-6"
+            className="font-display text-[clamp(1.75rem,8vw,2.85rem)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight text-white block leading-[1.06] sm:leading-[1.02] mb-6"
           />
 
-          <p className="text-lg sm:text-2xl text-[#8A95A5] font-light max-w-3xl leading-relaxed mb-8">
+          <p className="text-sm min-[400px]:text-base sm:text-xl md:text-2xl text-[#8A95A5] font-light max-w-3xl leading-relaxed mb-8">
             {project.summary}
           </p>
 
@@ -104,7 +91,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projects }
                 <span className="font-mono-tech text-xs text-[#8A95A5] uppercase tracking-wider block">
                   {m.label}
                 </span>
-                <span className="font-display text-2xl sm:text-3xl font-black text-white">
+                <span className="font-display text-xl min-[400px]:text-2xl sm:text-3xl font-black text-white">
                   {m.value}
                 </span>
               </div>
@@ -168,7 +155,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projects }
                 <Zap className="w-4 h-4 text-white" />
                 <span>01 // THE CHALLENGE</span>
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+              <h2 className="font-display text-xl min-[400px]:text-2xl sm:text-3xl font-bold text-white">
                 Overcoming Latency & User Friction
               </h2>
               <p className="text-sm sm:text-base text-[#8A95A5] leading-relaxed">
@@ -182,7 +169,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({ projects }
                 <Layers className="w-4 h-4 text-white" />
                 <span>02 // THE WEBLAB SOLUTION</span>
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+              <h2 className="font-display text-xl min-[400px]:text-2xl sm:text-3xl font-bold text-white">
                 Bespoke Full-Stack Engineering
               </h2>
               <p className="text-sm sm:text-base text-[#8A95A5] leading-relaxed">

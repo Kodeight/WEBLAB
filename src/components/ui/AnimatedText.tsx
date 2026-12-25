@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
+import React from 'react';
+import { motion } from 'motion/react';
 
 interface AnimatedTextProps {
   text: string;
@@ -16,80 +16,40 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
   className = '',
   tag: Tag = 'h2',
   delay = 0,
-  blurAmount = 16,
-  yOffset = 32,
-  stagger = 0.045,
+  yOffset = 22,
+  stagger = 0.035,
 }) => {
-  const containerRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (!containerRef.current) return;
-
-    const el = containerRef.current;
-    const words = el.querySelectorAll<HTMLElement>('.anim-word');
-
-    // Initial state: cinematic blur, translate down, hidden
-    gsap.set(words, {
-      opacity: 0,
-      y: yOffset,
-      filter: `blur(${blurAmount}px)`,
-      willChange: 'transform, opacity, filter',
-    });
-
-    let hasAnimated = false;
-
-    const triggerAnimation = () => {
-      if (hasAnimated) return;
-      hasAnimated = true;
-      gsap.to(words, {
-        opacity: 1,
-        y: 0,
-        filter: 'blur(0px)',
-        duration: 0.9,
-        stagger,
-        delay,
-        ease: 'power3.out',
-        clearProps: 'willChange',
-      });
-    };
-
-    if (typeof IntersectionObserver !== 'undefined') {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              triggerAnimation();
-              observer.unobserve(el);
-            }
-          });
-        },
-        { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-      );
-
-      observer.observe(el);
-
-      // Failsafe timer so text is never stuck hidden
-      const fallbackTimer = setTimeout(triggerAnimation, 2000);
-
-      return () => {
-        clearTimeout(fallbackTimer);
-        observer.disconnect();
-      };
-    } else {
-      triggerAnimation();
-    }
-  }, [text, delay, blurAmount, yOffset, stagger]);
-
   const words = text.split(' ');
+  const MotionTag = motion[Tag];
 
   return (
-    // @ts-expect-error dynamic tag ref
-    <Tag ref={containerRef} className={`inline-block ${className}`}>
+    <MotionTag
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ staggerChildren: stagger, delayChildren: delay }}
+      className={`inline-block max-w-full break-words ${className}`}
+    >
       {words.map((word, i) => (
-        <span key={i} className="inline-block whitespace-nowrap mr-[0.26em]">
-          <span className="anim-word inline-block">{word}</span>
+        <span
+          key={`${i}-${word}`}
+          className="inline-block mr-[0.26em] last:mr-0 align-baseline"
+        >
+          <motion.span
+            variants={{
+              hidden: { opacity: 0, y: yOffset },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+              },
+            }}
+            className="inline-block"
+          >
+            {word}
+          </motion.span>
         </span>
       ))}
-    </Tag>
+    </MotionTag>
   );
 };

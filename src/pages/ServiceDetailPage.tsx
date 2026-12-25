@@ -1,10 +1,11 @@
 import React, { useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Zap, Shield, Terminal, Rocket } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Zap } from 'lucide-react';
 import { Project } from '../types/portfolio';
 import { AnimatedText } from '../components/ui/AnimatedText';
 import { Footer } from '../components/layout/Footer';
+import { NotFoundPage } from './NotFoundPage';
 
 interface ServiceDetailPageProps {
   projects: Project[];
@@ -147,21 +148,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ projects }
   const service = slug ? serviceData[slug] : undefined;
 
   if (!service) {
-    return (
-      <div className="min-h-screen bg-[#0D1321] pt-36 pb-28 px-6 text-center text-white flex flex-col items-center justify-center">
-        <Terminal className="w-12 h-12 text-[#8A95A5] mb-4" />
-        <h1 className="font-display text-3xl font-bold mb-2">Service Record Not Found</h1>
-        <p className="text-[#8A95A5] text-sm mb-8">
-          The requested service specification "{slug}" does not exist.
-        </p>
-        <Link
-          to="/services"
-          className="px-6 py-3 bg-white text-[#0D1321] font-mono-tech text-xs font-bold rounded-lg"
-        >
-          RETURN TO SERVICES
-        </Link>
-      </div>
-    );
+    return <NotFoundPage />;
   }
 
   // Related projects
@@ -186,9 +173,9 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ projects }
           </span>
           <AnimatedText
             text={service.title}
-            className="font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white block leading-none mb-6"
+            className="font-display text-[clamp(1.5rem,6.8vw,2.6rem)] sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-white block leading-[1.06] sm:leading-none mb-6"
           />
-          <p className="text-lg sm:text-2xl text-[#8A95A5] font-light max-w-3xl leading-relaxed mb-8">
+          <p className="text-sm min-[400px]:text-base sm:text-xl md:text-2xl text-[#8A95A5] font-light max-w-3xl leading-relaxed mb-8">
             {service.overview}
           </p>
 
@@ -204,7 +191,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ projects }
         {/* Deliverables & Impact 2-Column Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-20">
           <div className="lg:col-span-7 p-8 sm:p-10 bg-[#151C2C]/60 border border-white/10 rounded-2xl space-y-6 shadow-2xl">
-            <h2 className="font-display text-2xl font-bold text-white flex items-center gap-2">
+            <h2 className="font-display text-lg min-[400px]:text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
               <Zap className="w-5 h-5 text-white" />
               <span>Full Technical Scope & Deliverables</span>
             </h2>
@@ -245,7 +232,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ projects }
 
         {/* Methodology */}
         <div className="p-8 sm:p-12 bg-[#151C2C]/40 border border-white/10 rounded-3xl mb-20 space-y-8">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
+          <h2 className="font-display text-xl min-[400px]:text-2xl sm:text-3xl font-bold text-white">
             Engineering Methodology
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -262,7 +249,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ projects }
         {relatedProjects.length > 0 && (
           <div className="space-y-8">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-2xl font-bold text-white">
+              <h2 className="font-display text-lg min-[400px]:text-xl sm:text-2xl font-bold text-white">
                 Featured Case Studies
               </h2>
               <Link to="/work" className="font-mono-tech text-xs text-[#8A95A5] hover:text-white">

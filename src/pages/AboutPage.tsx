@@ -44,9 +44,9 @@ export const AboutPage: React.FC = () => {
           </span>
           <AnimatedText
             text="PRECISION ENGINEERING MEETS CREATIVE TASTE."
-            className="font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white block leading-none mb-6"
+            className="font-display text-[clamp(1.5rem,6.8vw,2.6rem)] sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-white block leading-[1.06] sm:leading-none mb-6"
           />
-          <p className="text-base sm:text-xl text-[#8A95A5] font-light leading-relaxed">
+          <p className="text-sm min-[400px]:text-base sm:text-xl text-[#8A95A5] font-light leading-relaxed">
             WEBLAB operates at the intersection of art direction, 3D interaction, and full-stack web software development. We build digital flagships, web applications, and immersive experiences that command attention while achieving tangible commercial outcomes.
           </p>
         </div>
@@ -56,16 +56,16 @@ export const AboutPage: React.FC = () => {
           {pillars.map((pillar, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 35, filter: 'blur(10px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.75, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="p-8 bg-[#151C2C]/50 border border-white/10 rounded-2xl space-y-4 hover:border-white/25 transition-all shadow-xl"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="p-6 sm:p-8 bg-[#151C2C]/50 border border-white/10 rounded-2xl space-y-4 hover:border-white/25 transition-colors shadow-xl"
             >
               <div className="p-3 bg-[#0D1321] border border-white/10 rounded-xl w-fit">
                 {pillar.icon}
               </div>
-              <h3 className="font-display font-bold text-xl text-white pt-2">
+              <h3 className="font-display font-bold text-lg min-[400px]:text-xl text-white pt-2">
                 {pillar.title}
               </h3>
               <p className="text-xs sm:text-sm text-[#8A95A5] leading-relaxed">
@@ -82,7 +82,7 @@ export const AboutPage: React.FC = () => {
               <span className="font-mono-tech text-xs tracking-widest text-[#8A95A5] uppercase block">
                 STUDIO ARCHITECTURE
               </span>
-              <h2 className="font-display text-2xl sm:text-4xl font-bold text-white">
+              <h2 className="font-display text-xl min-[400px]:text-2xl sm:text-4xl font-bold text-white">
                 An Independent Creative Engineering Lab
               </h2>
               <p className="text-xs sm:text-sm text-[#8A95A5] leading-relaxed">
@@ -106,7 +106,7 @@ export const AboutPage: React.FC = () => {
         <div className="space-y-8">
           <div className="flex items-center gap-3">
             <Terminal className="w-5 h-5 text-white" />
-            <h2 className="font-display text-2xl font-bold text-white">
+            <h2 className="font-display text-lg min-[400px]:text-xl sm:text-2xl font-bold text-white">
               Studio Technology Infrastructure
             </h2>
           </div>

@@ -27,7 +27,7 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ projec
             </span>
             <AnimatedText
               text="PROVEN DIGITAL FLAGSHIPS."
-              className="font-display text-4xl sm:text-6xl font-black tracking-tight text-white block leading-none"
+              className="font-display text-[clamp(1.5rem,6.8vw,2.6rem)] sm:text-5xl md:text-6xl font-black tracking-tight text-white block leading-[1.06] sm:leading-none"
             />
           </div>
 
@@ -45,11 +45,11 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ projec
           {featured.map((proj, idx) => (
             <motion.div
               key={proj.id}
-              initial={{ opacity: 0, y: 35, filter: 'blur(10px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.75, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="group relative bg-[#151C2C]/50 border border-white/10 rounded-2xl overflow-hidden hover:border-white/30 transition-all duration-300 shadow-2xl flex flex-col"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="group relative bg-[#151C2C]/50 border border-white/10 rounded-2xl overflow-hidden hover:border-white/30 transition-colors duration-300 shadow-2xl flex flex-col"
             >
               {/* Image Container with Link */}
               <Link
@@ -72,7 +72,7 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ projec
                   <span className="font-mono-tech text-xs text-[#8A95A5] block mb-2 uppercase tracking-wider">
                     {proj.category}
                   </span>
-                  <h3 className="font-display font-bold text-2xl sm:text-3xl text-white group-hover:text-slate-200 transition-colors mb-3">
+                  <h3 className="font-display font-bold text-xl min-[400px]:text-2xl sm:text-3xl text-white group-hover:text-slate-200 transition-colors mb-3">
                     {proj.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#8A95A5] leading-relaxed line-clamp-2">

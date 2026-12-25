@@ -41,10 +41,10 @@ export const ContactSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 mb-24 relative z-10">
         {/* Section Tag with Blur Reveal */}
         <motion.div
-          initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="font-mono-tech text-xs tracking-widest text-[#8A95A5] uppercase mb-6"
         >
           {t.contact.tag}
@@ -54,14 +54,14 @@ export const ContactSection: React.FC = () => {
         <div className="max-w-5xl mb-16">
           <AnimatedText
             text={t.contact.heading}
-            className="font-display text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight text-white mb-6 block leading-[1.02]"
+            className="font-display text-[clamp(1.5rem,6.8vw,2.65rem)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight text-white mb-6 block leading-[1.06] sm:leading-[1.02]"
           />
           <motion.p
-            initial={{ opacity: 0, y: 25, filter: 'blur(8px)' }}
-            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="text-base sm:text-xl text-[#8A95A5] font-light max-w-2xl leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="text-sm min-[400px]:text-base sm:text-xl text-[#8A95A5] font-light max-w-2xl leading-relaxed"
           >
             {t.contact.subheading}
           </motion.p>
@@ -71,10 +71,10 @@ export const ContactSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Direct channels with Staggered Entrance */}
           <motion.div
-            initial={{ opacity: 0, y: 35, filter: 'blur(10px)' }}
-            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 space-y-8"
           >
             <div className="p-8 bg-[#151C2C]/60 border border-white/10 rounded-2xl space-y-6 shadow-2xl backdrop-blur-sm">
@@ -100,19 +100,19 @@ export const ContactSection: React.FC = () => {
 
           {/* Right Column: Project Initiation Form with Blur Entrance */}
           <motion.div
-            initial={{ opacity: 0, y: 35, filter: 'blur(10px)' }}
-            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <div className="p-8 sm:p-10 bg-[#151C2C]/70 border border-white/10 rounded-2xl relative shadow-2xl backdrop-blur-sm">
+            <div className="p-6 sm:p-10 bg-[#151C2C]/70 border border-white/10 rounded-2xl relative shadow-2xl backdrop-blur-sm">
               {isSubmitted ? (
                 <div className="py-12 flex flex-col items-center justify-center text-center space-y-4">
                   <div className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-white mb-2">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h3 className="font-display text-2xl font-bold text-white">
+                  <h3 className="font-display text-xl min-[400px]:text-2xl font-bold text-white">
                     {t.contact.form.successTitle}
                   </h3>
                   <p className="text-sm text-[#8A95A5] max-w-md">
@@ -214,10 +214,10 @@ export const ContactSection: React.FC = () => {
 
       {/* Animated Bottom Marquee with Fade-in */}
       <motion.div
-        initial={{ opacity: 0, filter: 'blur(8px)' }}
-        whileInView={{ opacity: 1, filter: 'blur(0px)' }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.6 }}
         className="w-full py-6 border-t border-b border-white/10 bg-[#151C2C]/30 overflow-hidden whitespace-nowrap select-none"
       >
         <motion.div

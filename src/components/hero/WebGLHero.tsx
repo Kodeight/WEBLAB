@@ -23,7 +23,6 @@ export const WebGLHero: React.FC<WebGLHeroProps> = ({
 
   const [isLoading, setIsLoading] = useState(true);
   const [loadProgress, setLoadProgress] = useState(0);
-  const [hoveredProject, setHoveredProject] = useState<Project | null>(null);
   const [webglSupported, setWebglSupported] = useState(true);
 
   useEffect(() => {
@@ -52,8 +51,8 @@ export const WebGLHero: React.FC<WebGLHeroProps> = ({
       onProjectClick: () => {
         // Tapping/clicking ribbon cards strictly swipes/scrolls, no popup
       },
-      onHoverChange: (proj) => {
-        setHoveredProject(proj);
+      onHoverChange: () => {
+        // Hover info badge intentionally disabled
       },
       onLoadProgress: (loaded, total) => {
         loadedCount = loaded;
@@ -167,15 +166,6 @@ export const WebGLHero: React.FC<WebGLHeroProps> = ({
         className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing z-0"
       />
 
-
-
-      {/* Mobile Top Edge Fade */}
-      <div className="md:hidden absolute top-0 left-0 right-0 h-28 sm:h-36 bg-gradient-to-b from-[#0D1321] via-[#0D1321]/80 to-transparent pointer-events-none z-10" />
-
-      {/* Mobile Bottom Edge Fade */}
-      <div className="md:hidden absolute bottom-0 left-0 right-0 h-28 sm:h-36 bg-gradient-to-t from-[#0D1321] via-[#0D1321]/80 to-transparent pointer-events-none z-10" />
-
-
       {/* Fallback for WebGL-disabled environments */}
       {!webglSupported && (
         <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-black z-20">
@@ -208,9 +198,8 @@ export const WebGLHero: React.FC<WebGLHeroProps> = ({
       {/* Minimal 3-Dash Loader */}
       <RibbonLoader isLoading={isLoading} progress={loadProgress} />
 
-      {/* Minimal Corner Navigation & Hover Pill */}
+      {/* Minimal Corner Navigation */}
       <CornerNavigation
-        hoveredProject={hoveredProject}
         onPrev={handlePrev}
         onNext={handleNext}
         onOpenArchive={onOpenArchive}

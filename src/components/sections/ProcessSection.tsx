@@ -40,7 +40,7 @@ export const ProcessSection: React.FC = () => {
           </span>
           <AnimatedText
             text="OUR 4-STAGE ENGINE."
-            className="font-display text-4xl sm:text-6xl font-black tracking-tight text-white block leading-none"
+            className="font-display text-[clamp(1.5rem,6.8vw,2.6rem)] sm:text-5xl md:text-6xl font-black tracking-tight text-white block leading-[1.06] sm:leading-none"
           />
         </div>
 
@@ -48,11 +48,11 @@ export const ProcessSection: React.FC = () => {
           {steps.map((step, idx) => (
             <motion.div
               key={step.number}
-              initial={{ opacity: 0, y: 35, filter: 'blur(10px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.75, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="p-8 bg-[#151C2C]/50 border border-white/10 rounded-2xl relative space-y-4 hover:border-white/25 transition-colors"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="p-6 sm:p-8 bg-[#151C2C]/50 border border-white/10 rounded-2xl relative space-y-4 hover:border-white/25 transition-colors"
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono-tech text-xs font-bold text-white/40">
@@ -63,7 +63,7 @@ export const ProcessSection: React.FC = () => {
                 </div>
               </div>
 
-              <h3 className="font-display font-bold text-xl text-white pt-2">
+              <h3 className="font-display font-bold text-lg min-[400px]:text-xl text-white pt-2">
                 {step.title}
               </h3>
 
